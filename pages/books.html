@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>个人成长记录 - 读书</title>
+  <!-- 引入Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- 引入ECharts -->
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+  <!-- 引入样式文件 -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/books.css">
+  <!-- 引入JavaScript文件 -->
+  <script src="../js/storage.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/books.js"></script>
+</head>
+<body>
+  <!-- 导航栏 -->
+  <nav class="navbar">
+    <div class="navbar-container">
+      <a href="../app.html" class="navbar-brand">
+        <i class="fas fa-leaf"></i> 个人成长记录
+      </a>
+      
+      <!-- 桌面端菜单 -->
+      <ul class="nav-menu">
+        <li class="nav-item">
+          <a href="../app.html" class="nav-link"><i class="fas fa-home"></i> 首页</a>
+        </li>
+        <li class="nav-item">
+          <a href="my.html" class="nav-link"><i class="fas fa-user"></i> 我的</a>
+        </li>
+        <li class="nav-item">
+          <a href="trips.html" class="nav-link"><i class="fas fa-map-marked-alt"></i> 旅程</a>
+        </li>
+        <li class="nav-item">
+          <a href="photos.html" class="nav-link"><i class="fas fa-images"></i> 相册</a>
+        </li>
+        <li class="nav-item">
+          <a href="books.html" class="nav-link active"><i class="fas fa-book"></i> 读书</a>
+        </li>
+        <li class="nav-item">
+          <a href="hobbies.html" class="nav-link"><i class="fas fa-paint-brush"></i> 兴趣爱好</a>
+        </li>
+        <li class="nav-item">
+          <a href="pets.html" class="nav-link"><i class="fas fa-paw"></i> 宠物</a>
+        </li>
+      </ul>
+      
+      <!-- 移动端汉堡菜单 -->
+      <button class="hamburger-menu" id="hamburger-menu">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- 主内容区域 -->
+  <main class="container">
+    <h2 class="section-title"><i class="fas fa-book"></i> 我的书单</h2>
+    
+    <!-- 顶部操作栏 -->
+    <div class="top-actions">
+      <div class="search-bar">
+        <i class="fas fa-search"></i>
+        <input type="text" id="search-input" placeholder="搜索书名、作者或描述...">
+      </div>
+      
+      <div class="action-buttons">
+        <button class="btn btn-primary" id="add-book-btn">
+          <i class="fas fa-plus"></i> 添加书籍
+        </button>
+        <button class="btn btn-secondary" id="import-export-btn">
+          <i class="fas fa-file-export"></i> 导入/导出
+        </button>
+      </div>
+    </div>
+    
+    <!-- 视图切换 -->
+    <div class="view-toggle">
+      <button id="list-view-btn" class="active">
+        <i class="fas fa-list"></i> 列表视图
+      </button>
+      <button id="grid-view-btn">
+        <i class="fas fa-th-large"></i> 卡片视图
+      </button>
+    </div>
+    
+    <!-- 书籍列表 -->
+    <div id="books-container" class="books-list">
+      <!-- 书籍将通过JavaScript动态加载 -->
+      <div class="loading"></div>
+    </div>
+  </main>
+
+  <!-- 导入导出模态框 -->
+  <div id="import-export-modal" class="modal" style="display: none;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>导入/导出数据</h3>
+        <button class="close-btn" id="close-modal-btn">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="export-section">
+          <h4>导出数据</h4>
+          <p>导出所有书籍和笔记数据为JSON文件</p>
+          <button class="btn btn-primary" id="export-btn">
+            <i class="fas fa-file-export"></i> 导出数据
+          </button>
+        </div>
+        <div class="import-section">
+          <h4>导入数据</h4>
+          <p>选择之前导出的JSON文件进行导入</p>
+          <input type="file" id="import-file" accept=".json">
+          <button class="btn btn-secondary" id="import-btn">
+            <i class="fas fa-file-import"></i> 导入数据
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 引入修复后的JavaScript文件 -->
+  <script src="../js/books.fixed.final.js"></script>
+  <!-- 引入生成书籍数据的脚本 -->
+  <script src="../js/generate-books-data.js"></script>
+  <script>
+    // 页面加载完成后执行
+    document.addEventListener('DOMContentLoaded', function() {
+      // 初始化BookManager
+      const bookManager = new BookManager();
+      
+      // 加载并显示书籍
+      loadAndDisplayBooks();
+      
+      // 添加书籍按钮点击事件
+      document.getElementById('add-book-btn').addEventListener('click', function() {
+        window.location.href = 'book-edit.html';
+      });
+      
+      // 视图切换按钮点击事件
+      document.getElementById('list-view-btn').addEventListener('click', function() {
+        switchView('list');
+      });
+      
+      document.getElementById('grid-view-btn').addEventListener('click', function() {
+        switchView('grid');
+      });
+      
+      // 搜索输入事件
+      document.getElementById('search-input').addEventListener('input', debounce(function() {
+        const query = this.value;
+        searchBooks(query);
+      }, 300));
+      
+      // 导入/导出按钮点击事件
+      document.getElementById('import-export-btn').addEventListener('click', function() {
+        document.getElementById('import-export-modal').style.display = 'block';
+      });
+      
+      // 关闭模态框按钮点击事件
+      document.getElementById('close-modal-btn').addEventListener('click', function() {
+        document.getElementById('import-export-modal').style.display = 'none';
+      });
+      
+      // 导出数据按钮点击事件
+      document.getElementById('export-btn').addEventListener('click', function() {
+        StorageManager.exportAllData();
+      });
+      
+      // 导入数据按钮点击事件
+      document.getElementById('import-btn').addEventListener('click', function() {
+        const fileInput = document.getElementById('import-file');
+        if (fileInput.files.length > 0) {
+          const file = fileInput.files[0];
+          const reader = new FileReader();
+          
+          reader.onload = function(e) {
+            try {
+              const jsonData = e.target.result;
+              if (StorageManager.importData(jsonData)) {
+                alert('数据导入成功！');
+                document.getElementById('import-export-modal').style.display = 'none';
+                loadAndDisplayBooks();
+              } else {
+                alert('数据导入失败！');
+              }
+            } catch (error) {
+              alert('文件格式错误，请选择有效的JSON文件！');
+            }
+          };
+          
+          reader.readAsText(file);
+        } else {
+          alert('请选择要导入的JSON文件！');
+        }
+      });
+      
+      // 点击模态框外部关闭模态框
+      window.addEventListener('click', function(event) {
+        if (event.target === document.getElementById('import-export-modal')) {
+          document.getElementById('import-export-modal').style.display = 'none';
+        }
+      });
+      
+      // 加载并显示书籍
+      function loadAndDisplayBooks() {
+        const books = bookManager.getAllBooks();
+        const booksContainer = document.getElementById('books-container');
+        
+        // 清空容器
+        booksContainer.innerHTML = '';
+        
+        // 检查是否有书籍
+        if (books.length === 0) {
+          booksContainer.innerHTML = `
+            <div class="empty-state">
+              <i class="fas fa-book-open"></i>
+              <h3>还没有添加书籍</h3>
+              <p>点击"添加书籍"按钮开始记录你的阅读之旅</p>
+              <button class="btn btn-primary" id="add-first-book-btn">
+                <i class="fas fa-plus"></i> 添加第一本书
+              </button>
+            </div>
+          `;
+          
+          // 添加第一本书按钮点击事件
+          document.getElementById('add-first-book-btn').addEventListener('click', function() {
+            window.location.href = 'book-edit.html';
+          });
+          
+          return;
+        }
+        
+        // 渲染书籍
+        books.forEach(book => {
+          const bookElement = createBookElement(book);
+          booksContainer.appendChild(bookElement);
+        });
+      }
+      
+      // 创建书籍元素
+      function createBookElement(book) {
+        const isGridView = bookManager.getViewMode() === 'grid';
+        const element = document.createElement('div');
+        element.className = isGridView ? 'book-card' : 'book-item';
+        
+        // 格式化阅读日期
+        const formattedDate = new Date(book.readDate).toLocaleDateString('zh-CN', {
+          year: 'numeric',
+          month: 'long',
+          day: 'numeric'
+        });
+        
+        // 生成星级评分
+        let ratingHtml = '';
+        for (let i = 1; i <= 5; i++) {
+          ratingHtml += `<i class="fas fa-star ${i <= book.rating ? 'active' : ''}"></i>`;
+        }
+        
+        // 获取笔记数量
+        const notesCount = book.notes ? book.notes.length : 0;
+        
+        // 设置元素内容
+        element.innerHTML = `
+          <div class="book-cover">
+            ${book.coverUrl ? 
+              `<img src="${book.coverUrl}" alt="${book.title}">` : 
+              `<div class="book-cover-placeholder">
+                <i class="fas fa-book"></i>
+                <span>${book.title}</span>
+              </div>`
+            }
+          </div>
+          <div class="book-info">
+            <div>
+              <h3 class="book-title">${book.title}</h3>
+              <div class="book-meta">
+                <span class="book-author"><i class="fas fa-user"></i> ${book.author || '未知作者'}</span>
+                <span class="book-date"><i class="fas fa-calendar-alt"></i> ${formattedDate}</span>
+                <span class="book-status"><i class="fas fa-circle" style="font-size: 0.5rem;"></i> ${getBookStatusText(book.status)}</span>
+              </div>
+              <div class="book-rating">
+                ${ratingHtml}
+              </div>
+              <p class="book-description">${book.description || '暂无描述'}</p>
+            </div>
+            <div class="book-actions">
+              <span class="book-notes-count">
+                <i class="fas fa-sticky-note"></i> ${notesCount} 条笔记
+              </span>
+            </div>
+          </div>
+        `;
+        
+        // 添加点击事件
+        element.addEventListener('click', function() {
+          window.location.href = `book-detail.html?id=${book.id}`;
+        });
+        
+        return element;
+      }
+      
+      // 切换视图
+      function switchView(mode) {
+        bookManager.setViewMode(mode);
+        
+        // 更新按钮状态
+        document.getElementById('list-view-btn').classList.toggle('active', mode === 'list');
+        document.getElementById('grid-view-btn').classList.toggle('active', mode === 'grid');
+        
+        // 更新容器类名
+        const booksContainer = document.getElementById('books-container');
+        booksContainer.className = mode === 'list' ? 'books-list' : 'books-grid';
+        
+        // 重新加载书籍
+        loadAndDisplayBooks();
+      }
+      
+      // 搜索书籍
+      function searchBooks(query) {
+        const books = bookManager.searchBooks(query);
+        const booksContainer = document.getElementById('books-container');
+        
+        // 清空容器
+        booksContainer.innerHTML = '';
+        
+        // 检查是否有搜索结果
+        if (books.length === 0) {
+          booksContainer.innerHTML = `
+            <div class="empty-state">
+              <i class="fas fa-search"></i>
+              <h3>未找到相关书籍</h3>
+              <p>请尝试使用其他关键词搜索</p>
+            </div>
+          `;
+          
+          return;
+        }
+        
+        // 渲染搜索结果
+        books.forEach(book => {
+          const bookElement = createBookElement(book);
+          booksContainer.appendChild(bookElement);
+        });
+      }
+      
+      // 获取书籍状态文本
+      function getBookStatusText(status) {
+        switch(status) {
+          case 'reading': return '阅读中';
+          case 'finished': return '已读完';
+          case 'planned': return '计划阅读';
+          default: return '未知状态';
+        }
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>个人成长记录 - 首页</title>
+  <!-- 引入Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- 引入ECharts -->
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+  <!-- 引入样式文件 -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- 导航栏 -->
+  <nav class="navbar">
+    <div class="navbar-container">
+      <a href="app.html" class="navbar-brand">
+        <i class="fas fa-leaf"></i> 个人成长记录
+      </a>
+      
+      <!-- 桌面端菜单 -->
+      <ul class="nav-menu">
+        <li class="nav-item">
+          <a href="app.html" class="nav-link active"><i class="fas fa-home"></i> 首页</a>
+        </li>
+        <li class="nav-item">
+          <a href="pages/my.html" class="nav-link"><i class="fas fa-user"></i> 我的</a>
+        </li>
+        <li class="nav-item">
+          <a href="pages/trips.html" class="nav-link"><i class="fas fa-map-marked-alt"></i> 旅程</a>
+        </li>
+        <li class="nav-item">
+          <a href="pages/photos.html" class="nav-link"><i class="fas fa-images"></i> 相册</a>
+        </li>
+        <li class="nav-item">
+          <a href="pages/books.html" class="nav-link"><i class="fas fa-book"></i> 读书</a>
+        </li>
+        <li class="nav-item">
+          <a href="pages/hobbies.html" class="nav-link"><i class="fas fa-paint-brush"></i> 兴趣爱好</a>
+        </li>
+        <li class="nav-item">
+          <a href="pages/pets.html" class="nav-link"><i class="fas fa-paw"></i> 宠物</a>
+        </li>
+      </ul>
+      
+      <!-- 移动端汉堡菜单 -->
+      <button class="hamburger-menu" id="hamburger-menu">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- 主内容区域 -->
+  <main class="container">
+    <div class="card">
+      <h2 class="section-title">欢迎来到个人成长记录</h2>
+      <p>这是一个记录你生活点滴、见证个人成长的平台。通过不同的功能模块，你可以记录旅行经历、整理照片、管理读书清单、追踪兴趣爱好以及记录宠物成长。</p>
+      <p>所有数据都将保存在你的本地浏览器中，确保数据安全和隐私保护。</p>
+    </div>
+    
+    <!-- 功能模块介绍 -->
+    <div class="card">
+      <h3><i class="fas fa-lightbulb"></i> 功能模块</h3>
+      <div class="row" style="margin-top: 1rem;">
+        <div class="col-12 col-md-6 col-lg-4">
+          <a href="pages/my.html" class="card feature-card" style="text-decoration: none; color: inherit; display: block; height: 100%;">
+            <div class="card-body">
+              <i class="fas fa-user" style="font-size: 2rem; color: var(--primary-color); margin-bottom: 0.5rem;"></i>
+              <h4>我的</h4>
+              <p>个人信息展示与编辑</p>
+            </div>
+          </a>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <a href="pages/trips.html" class="card feature-card" style="text-decoration: none; color: inherit; display: block; height: 100%;">
+            <div class="card-body">
+              <i class="fas fa-map-marked-alt" style="font-size: 2rem; color: var(--primary-color); margin-bottom: 0.5rem;"></i>
+              <h4>旅程</h4>
+              <p>记录旅行足迹</p>
+            </div>
+          </a>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <a href="pages/photos.html" class="card feature-card" style="text-decoration: none; color: inherit; display: block; height: 100%;">
+            <div class="card-body">
+              <i class="fas fa-images" style="font-size: 2rem; color: var(--primary-color); margin-bottom: 0.5rem;"></i>
+              <h4>相册</h4>
+              <p>照片管理与分享</p>
+            </div>
+          </a>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <a href="pages/books.html" class="card feature-card" style="text-decoration: none; color: inherit; display: block; height: 100%;">
+            <div class="card-body">
+              <i class="fas fa-book" style="font-size: 2rem; color: var(--primary-color); margin-bottom: 0.5rem;"></i>
+              <h4>读书</h4>
+              <p>书籍管理与阅读记录</p>
+            </div>
+          </a>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <a href="pages/hobbies.html" class="card feature-card" style="text-decoration: none; color: inherit; display: block; height: 100%;">
+            <div class="card-body">
+              <i class="fas fa-paint-brush" style="font-size: 2rem; color: var(--primary-color); margin-bottom: 0.5rem;"></i>
+              <h4>兴趣爱好</h4>
+              <p>记录兴趣与技能</p>
+            </div>
+          </a>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <a href="pages/pets.html" class="card feature-card" style="text-decoration: none; color: inherit; display: block; height: 100%;">
+            <div class="card-body">
+              <i class="fas fa-paw" style="font-size: 2rem; color: var(--primary-color); margin-bottom: 0.5rem;"></i>
+              <h4>宠物</h4>
+              <p>宠物成长记录</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- 引入JavaScript文件 -->
+  <script src="js/storage.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

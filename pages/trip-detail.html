@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>旅程详情 - 个人成长网站</title>
+    <!-- 引入 Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- 引入 CSS 样式 -->
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="../app.html" class="navbar-brand">个人成长网站</a>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="../app.html" class="nav-link">首页</a></li>
+                <li class="nav-item"><a href="my.html" class="nav-link">我的</a></li>
+                <li class="nav-item"><a href="trips.html" class="nav-link active">旅程</a></li>
+                <li class="nav-item"><a href="" class="nav-link">相册</a></li>
+                <li class="nav-item"><a href="" class="nav-link">读书</a></li>
+                <li class="nav-item"><a href="" class="nav-link">兴趣爱好</a></li>
+                <li class="nav-item"><a href="" class="nav-link">宠物</a></li>
+            </ul>
+            <button class="hamburger-menu">
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- 主要内容区域 -->
+    <main class="container main-content">
+        <!-- 页面头部 -->
+        <div class="page-header">
+            <button id="back-btn" class="btn-secondary">
+                <i class="fas fa-arrow-left"></i> 返回地图
+            </button>
+            <h1 id="province-title">旅程详情</h1>
+        </div>
+
+        <!-- 照片瀑布流 -->
+        <div class="photo-gallery">
+            <h2>旅行照片</h2>
+            <div id="photo-masonry" class="masonry-grid">
+                <!-- 照片将通过 JavaScript 动态生成 -->
+            </div>
+            <button id="add-photo-btn" class="btn-primary add-photo">
+                <i class="fas fa-camera"></i> 添加照片
+            </button>
+            <input type="file" id="photo-upload" accept="image/*" style="display: none;">
+        </div>
+
+        <!-- 旅程信息 -->
+        <div class="trip-info">
+            <h2>旅程信息</h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <label>旅行时间：</label>
+                    <span id="trip-time-display">--</span>
+                </div>
+                <div class="info-item">
+                    <label>喜欢程度：</label>
+                    <div id="like-degree-display" class="rating"></div>
+                </div>
+                <div class="info-item">
+                    <label>同行人：</label>
+                    <span id="travel-mates-display">--</span>
+                </div>
+            </div>
+            <div class="info-item full-width">
+                <label>感想：</label>
+                <p id="trip-notes-display">--</p>
+            </div>
+        </div>
+
+        <!-- 操作按钮 -->
+        <div class="action-buttons">
+            <button id="edit-trip-btn" class="btn-primary">
+                <i class="fas fa-edit"></i> 编辑
+            </button>
+            <button id="delete-trip-btn" class="btn-danger">
+                <i class="fas fa-trash-alt"></i> 删除
+            </button>
+        </div>
+    </main>
+
+    <!-- 编辑旅程弹窗 -->
+    <div id="edit-trip-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>编辑旅程</h3>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="edit-trip-form">
+                    <div class="form-group">
+                        <label for="edit-province-name">省份名称：</label>
+                        <input type="text" id="edit-province-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-trip-time">旅行时间：</label>
+                        <input type="month" id="edit-trip-time" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-like-degree">喜欢程度：</label>
+                        <div id="edit-rating" class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-travel-mates">同行人：</label>
+                        <input type="text" id="edit-travel-mates">
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-trip-notes">感想：</label>
+                        <textarea id="edit-trip-notes" rows="4"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button id="cancel-edit-trip" class="btn-secondary">取消</button>
+                <button id="confirm-edit-trip" class="btn-primary">确认保存</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 删除确认弹窗 -->
+    <div id="delete-confirm-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>确认删除</h3>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <p>确定要删除这个旅程记录吗？此操作无法撤销。</p>
+            </div>
+            <div class="modal-footer">
+                <button id="cancel-delete" class="btn-secondary">取消</button>
+                <button id="confirm-delete" class="btn-danger">确认删除</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 照片查看大图弹窗 -->
+    <div id="photo-viewer-modal" class="modal">
+        <div class="modal-content photo-viewer">
+            <span class="close-modal">&times;</span>
+            <img id="large-photo" src="" alt="旅行照片">
+        </div>
+    </div>
+
+    <!-- 引入 JavaScript 文件 -->
+    <script src="../js/storage.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/trip-detail.js"></script>
+</body>
+</html>

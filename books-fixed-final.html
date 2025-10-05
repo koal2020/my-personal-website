@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>个人成长记录 - 读书 (修复版)</title>
+  <!-- 引入Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- 引入样式文件 -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/books.css">
+</head>
+<body>
+  <!-- 导航栏 -->
+  <nav class="navbar">
+    <div class="navbar-container">
+      <a href="app.html" class="navbar-brand">
+        <i class="fas fa-leaf"></i> 个人成长记录
+      </a>
+      
+      <!-- 桌面端菜单 -->
+      <ul class="nav-menu">
+        <li class="nav-item">
+          <a href="app.html" class="nav-link"><i class="fas fa-home"></i> 首页</a>
+        </li>
+        <li class="nav-item">
+          <a href="pages/my.html" class="nav-link"><i class="fas fa-user"></i> 我的</a>
+        </li>
+        <li class="nav-item">
+          <a href="pages/trips.html" class="nav-link"><i class="fas fa-map-marked-alt"></i> 旅程</a>
+        </li>
+        <li class="nav-item">
+          <a href="pages/photos.html" class="nav-link"><i class="fas fa-images"></i> 相册</a>
+        </li>
+        <li class="nav-item">
+          <a href="books-fixed-final.html" class="nav-link active"><i class="fas fa-book"></i> 读书</a>
+        </li>
+        <li class="nav-item">
+          <a href="pages/hobbies.html" class="nav-link"><i class="fas fa-paint-brush"></i> 兴趣爱好</a>
+        </li>
+        <li class="nav-item">
+          <a href="pages/pets.html" class="nav-link"><i class="fas fa-paw"></i> 宠物</a>
+        </li>
+      </ul>
+      
+      <!-- 移动端汉堡菜单 -->
+      <button class="hamburger-menu" id="hamburger-menu">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- 主内容区域 -->
+  <main class="container">
+    <h2 class="section-title"><i class="fas fa-book"></i> 我的书单</h2>
+    
+    <!-- 顶部操作栏 -->
+    <div class="top-actions">
+      <div class="search-bar">
+        <i class="fas fa-search"></i>
+        <input type="text" id="search-input" placeholder="搜索书名、作者或描述...">
+      </div>
+      
+      <div class="action-buttons">
+        <button class="btn btn-primary" id="add-book-btn">
+          <i class="fas fa-plus"></i> 添加书籍
+        </button>
+        <button class="btn btn-secondary" id="import-export-btn">
+          <i class="fas fa-file-export"></i> 导入/导出
+        </button>
+      </div>
+    </div>
+    
+    <!-- 视图切换 -->
+    <div class="view-toggle">
+      <button id="list-view-btn" class="active">
+        <i class="fas fa-list"></i> 列表视图
+      </button>
+      <button id="grid-view-btn">
+        <i class="fas fa-th-large"></i> 卡片视图
+      </button>
+    </div>
+    
+    <!-- 书籍列表 -->
+    <div id="books-container" class="books-list">
+      <!-- 书籍将通过JavaScript动态加载 -->
+      <div class="loading"></div>
+    </div>
+  </main>
+
+  <!-- 导入导出模态框 -->
+  <div id="import-export-modal" class="modal" style="display: none;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>导入/导出数据</h3>
+        <button class="close-btn" id="close-modal-btn">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="export-section">
+          <h4>导出数据</h4>
+          <p>导出所有书籍和笔记数据为JSON文件</p>
+          <button class="btn btn-primary" id="export-btn">
+            <i class="fas fa-file-export"></i> 导出数据
+          </button>
+        </div>
+        <div class="import-section">
+          <h4>导入数据</h4>
+          <p>选择之前导出的JSON文件进行导入</p>
+          <input type="file" id="import-file" accept=".json">
+          <button class="btn btn-secondary" id="import-btn">
+            <i class="fas fa-file-import"></i> 导入数据
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 使用document.write确保在DOMContentLoaded之前完全加载 -->
+  <script>
+    console.log('1. 脚本开始执行');
+    
+    // 1. 定义StorageManager - 使用最基本的对象字面量，确保全局可用
+    console.log('2. 开始定义StorageManager');
+    window.StorageManager = {
+      // 存储键名常量
+      KEYS: {
+        TRIPS: 'personal_growth_trips',
+        PHOTOS: 'personal_growth_photos',
+        BOOKS: 'personal_growth_books',
+        HOBBIES: 'personal_growth_hobbies',
+        PETS: 'personal_growth_pets',
+        USER_INFO: 'personal_growth_user_info'
+      },
+      
+      // 获取数据
+      getItem: function(key, defaultValue = null) {
+        try {
+          const item = localStorage.getItem(key);
+          return item ? JSON.parse(item) : defaultValue;
+        } catch (error) {
+          console.error('获取数据失败:', error);
+          return defaultValue;
+        }
+      },
+      
+      // 保存数据
+      setItem: function(key, value) {
+        try {
+          const data = JSON.stringify(value);
+          localStorage.setItem(key, data);
+          return true;
+        } catch (error) {
+          console.error('保存数据失败:', error);
+          return false;
+        }
+      },
+      
+      // 导出所有数据
+      exportAllData: function() {
+        try {
+          const allData = {};
+          
+          // 遍历所有存储键
+          Object.values(this.KEYS).forEach(key => {
+            const data = this.getItem(key);
+            if (data !== null) {
+              allData[key] = data;
+            }
+          });
+          
+          // 转换为JSON字符串
+          const jsonData = JSON.stringify(allData, null, 2);
+          
+          // 创建Blob并下载
+          const blob = new Blob([jsonData], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `personal_growth_backup_${new Date().toISOString().split('T')[0]}.json`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          
+          return true;
+        } catch (error) {
+          console.error('导出数据失败:', error);
+          return false;
+        }
+      },
+      
+      // 导入数据
+      importData: function(jsonData) {
+        try {
+          const data = typeof jsonData === 'string' ? JSON.parse(jsonData) : jsonData;
+          
+          // 遍历数据并保存
+          Object.keys(data).forEach(key => {
+            this.setItem(key, data[key]);
+          });
+          
+          return true;
+        } catch (error) {
+          console.error('导入数据失败:', error);
+          return false;
+        }
+      }
+    };
+    
+    console.log('3. StorageManager定义完成');
+    console.log('4. StorageManager.KEYS:', window.StorageManager.KEYS);
+    console.log('5. StorageManager.KEYS.BOOKS:', window.StorageManager.KEYS.BOOKS);
+    
+    // 2. 定义防抖函数
+    console.log('6. 开始定义debounce函数');
+    window.debounce = function(func, wait) {
+      let timeout;
+      return function() {
+        const context = this;
+        const args = arguments;
+        clearTimeout(timeout);
+        timeout = setTimeout(() => func.apply(context, args), wait);
+      };
+    };
+    
+    console.log('7. debounce函数定义完成');
+    
+    // 3. 定义BookManager类
+    console.log('8. 开始定义BookManager类');
+    window.BookManager = function() {
+      console.log('9. BookManager构造函数开始执行');
+      console.log('10. 访问window.StorageManager:', window.StorageManager);
+      
+      // 最简单直接的方式获取存储键，确保不会出错
+      this.storageKey = window.StorageManager.KEYS.BOOKS || 'personal_growth_books';
+      console.log('11. storageKey设置为:', this.storageKey);
+      
+      this.books = this.loadBooks();
+      console.log('12. 书籍数据加载完成，数量:', this.books.length);
+      
+      this.viewMode = localStorage.getItem('books_view_mode') || 'list';
+      console.log('13. 视图模式设置为:', this.viewMode);
+    };
+    
+    // 为BookManager原型添加方法
+    window.BookManager.prototype.loadBooks = function() {
+      console.log('14. loadBooks方法执行');
+      try {
+        return window.StorageManager.getItem(this.storageKey, []);
+      } catch (e) {
+        console.log('14. loadBooks失败，返回空数组:', e.message);
+        return [];
+      }
+    };
+    
+    window.BookManager.prototype.saveBooks = function() {
+      console.log('15. saveBooks方法执行');
+      try {
+        return window.StorageManager.setItem(this.storageKey, this.books);
+      } catch (e) {
+        console.log('15. saveBooks失败:', e.message);
+        return false;
+      }
+    };
+    
+    window.BookManager.prototype.getAllBooks = function() {
+      return this.books;
+    };
+    
+    window.BookManager.prototype.getBookById = function(id) {
+      return this.books.find(book => book.id === id);
+    };
+    
+    window.BookManager.prototype.addBook = function(bookData) {
+      const newBook = {
+        id: this.generateId(),
+        title: bookData.title,
+        author: bookData.author || '',
+        coverUrl: bookData.coverUrl || '',
+        rating: bookData.rating || 0,
+        description: bookData.description || '',
+        readDate: bookData.readDate || new Date().toISOString().split('T')[0],
+        status: bookData.status || 'reading', // reading, finished, planned
+        notes: []
+      };
+      
+      this.books.push(newBook);
+      this.saveBooks();
+      return newBook;
+    };
+    
+    window.BookManager.prototype.updateBook = function(id, bookData) {
+      const index = this.books.findIndex(book => book.id === id);
+      if (index !== -1) {
+        this.books[index] = {
+          ...this.books[index],
+          ...bookData
+        };
+        this.saveBooks();
+        return this.books[index];
+      }
+      return null;
+    };
+    
+    window.BookManager.prototype.deleteBook = function(id) {
+      const index = this.books.findIndex(book => book.id === id);
+      if (index !== -1) {
+        this.books.splice(index, 1);
+        this.saveBooks();
+        return true;
+      }
+      return false;
+    };
+    
+    window.BookManager.prototype.addNote = function(bookId, content) {
+      const book = this.getBookById(bookId);
+      if (book) {
+        const newNote = {
+          id: this.generateId(),
+          content: content,
+          timestamp: new Date().toISOString()
+        };
+        
+        book.notes.push(newNote);
+        this.saveBooks();
+        return newNote;
+      }
+      return null;
+    };
+    
+    window.BookManager.prototype.updateNote = function(bookId, noteId, newContent) {
+      const book = this.getBookById(bookId);
+      if (book) {
+        const note = book.notes.find(note => note.id === noteId);
+        if (note) {
+          note.content = newContent;
+          this.saveBooks();
+          return note;
+        }
+      }
+      return null;
+    };
+    
+    window.BookManager.prototype.deleteNote = function(bookId, noteId) {
+      const book = this.getBookById(bookId);
+      if (book) {
+        const noteIndex = book.notes.findIndex(note => note.id === noteId);
+        if (noteIndex !== -1) {
+          book.notes.splice(noteIndex, 1);
+          this.saveBooks();
+          return true;
+        }
+      }
+      return false;
+    };
+    
+    window.BookManager.prototype.searchBooks = function(query) {
+      if (!query || query.trim() === '') {
+        return this.getAllBooks();
+      }
+      
+      const searchTerm = query.toLowerCase().trim();
+      return this.books.filter(book => {
+        return (
+          book.title.toLowerCase().includes(searchTerm) ||
+          (book.author && book.author.toLowerCase().includes(searchTerm)) ||
+          (book.description && book.description.toLowerCase().includes(searchTerm))
+        );
+      });
+    };
+    
+    window.BookManager.prototype.setViewMode = function(mode) {
+      this.viewMode = mode;
+      localStorage.setItem('books_view_mode', mode);
+    };
+    
+    window.BookManager.prototype.getViewMode = function() {
+      return this.viewMode;
+    };
+    
+    window.BookManager.prototype.generateId = function() {
+      return Date.now().toString(36) + Math.random().toString(36).substr(2);
+    };
+    
+    window.BookManager.prototype.generateMockData = function() {
+      // 模拟书籍数据
+      const mockBooks = [
+        {
+          title: "活着",
+          author: "余华",
+          rating: 5,
+          description: "讲述了农村人福贵悲惨的人生遭遇。福贵本是个阔少爷，可他嗜赌如命，终于赌光了家业，一贫如洗。他的父亲被他活活气死，母亲则在穷困中患了重病，福贵前去求药，却在途中被国民党抓去当壮丁。经过几年的辗转，他终于幸运地被释放回家，却发现母亲早已去世，妻子家珍含辛茹苦地养大了一双儿女。但命运的不公似乎永远没有结束...",
+          readDate: "2023-04-05",
+          status: "finished"
+        },
+        {
+          title: "百年孤独",
+          author: "加西亚·马尔克斯",
+          rating: 4,
+          description: "作品描写了布恩迪亚家族七代人的传奇故事，以及加勒比海沿岸小镇马孔多的百年兴衰，反映了拉丁美洲一个世纪以来风云变幻的历史。作品融入神话传说、民间故事、宗教典故等神秘因素，巧妙地糅合了现实与虚幻...",
+          readDate: "2023-06-30",
+          status: "reading"
+        },
+        {
+          title: "追风筝的人",
+          author: "卡勒德·胡赛尼",
+          rating: 5,
+          description: "12岁的阿富汗富家少爷阿米尔与他父亲仆人儿子哈桑之间的友情故事，作者以温暖细腻的笔法勾勒人性的本质与救赎，读来令人荡气回肠。",
+          readDate: "2023-04-28",
+          status: "finished"
+        },
+        {
+          title: "围城",
+          author: "钱钟书",
+          rating: 5,
+          description: "《围城》是中国现代文学史上一部风格独特的讽刺小说。被誉为'新儒林外史'。小说塑造了抗战开初一类知识分子的群像，生动反映了在国家特定时期，特殊人群的行为操守、以及困惑。从另一个角度记述了当时中国知识分子的风貌。",
+          readDate: "2023-05-20",
+          status: "finished"
+        }
+      ];
+
+      // 检查是否已有数据
+      if (this.books.length === 0) {
+        console.log('16. 开始生成模拟数据');
+        // 添加书籍和笔记
+        mockBooks.forEach(bookData => {
+          const book = this.addBook(bookData);
+          
+          // 为每本书添加一些笔记
+          const noteCount = Math.floor(Math.random() * 3) + 2; // 2-4条笔记
+          for (let i = 0; i < noteCount; i++) {
+            // 简单的笔记内容
+            let noteContent = `第${i + 1}次阅读《${bookData.title}》的笔记。`;
+            this.addNote(book.id, noteContent);
+          }
+        });
+        
+        console.log('17. 模拟数据生成完成');
+      }
+    };
+    
+    console.log('18. BookManager类定义完成');
+    
+    console.log('19. 脚本执行完成');
+  </script>
+
+  <script>
+    // 在DOMContentLoaded事件中初始化应用
+    document.addEventListener('DOMContentLoaded', function() {
+      console.log('20. DOMContentLoaded事件触发');
+      
+      // 初始化BookManager
+      console.log('21. 准备初始化BookManager实例');
+      try {
+        // 直接使用函数构造器创建实例，避免class带来的问题
+        const bookManager = new window.BookManager();
+        console.log('22. BookManager实例初始化成功');
+        
+        // 如果没有数据，生成模拟数据
+        if (bookManager.books.length === 0) {
+          bookManager.generateMockData();
+        }
+        
+        // 加载并显示书籍
+        loadAndDisplayBooks();
+        
+        // 添加书籍按钮点击事件
+        document.getElementById('add-book-btn').addEventListener('click', function() {
+          window.location.href = 'pages/book-edit.html';
+        });
+        
+        // 视图切换按钮点击事件
+        document.getElementById('list-view-btn').addEventListener('click', function() {
+          switchView('list');
+        });
+        
+        document.getElementById('grid-view-btn').addEventListener('click', function() {
+          switchView('grid');
+        });
+        
+        // 搜索输入事件
+        document.getElementById('search-input').addEventListener('input', window.debounce(function() {
+          const query = this.value;
+          searchBooks(query);
+        }, 300));
+        
+        // 导入/导出按钮点击事件
+        document.getElementById('import-export-btn').addEventListener('click', function() {
+          document.getElementById('import-export-modal').style.display = 'block';
+        });
+        
+        // 关闭模态框按钮点击事件
+        document.getElementById('close-modal-btn').addEventListener('click', function() {
+          document.getElementById('import-export-modal').style.display = 'none';
+        });
+        
+        // 导出数据按钮点击事件
+        document.getElementById('export-btn').addEventListener('click', function() {
+          window.StorageManager.exportAllData();
+        });
+        
+        // 导入数据按钮点击事件
+        document.getElementById('import-btn').addEventListener('click', function() {
+          const fileInput = document.getElementById('import-file');
+          if (fileInput.files.length > 0) {
+            const file = fileInput.files[0];
+            const reader = new FileReader();
+            
+            reader.onload = function(e) {
+              try {
+                const jsonData = e.target.result;
+                if (window.StorageManager.importData(jsonData)) {
+                  alert('数据导入成功！');
+                  document.getElementById('import-export-modal').style.display = 'none';
+                  loadAndDisplayBooks();
+                } else {
+                  alert('数据导入失败！');
+                }
+              } catch (error) {
+                alert('文件格式错误，请选择有效的JSON文件！');
+              }
+            };
+            
+            reader.readAsText(file);
+          } else {
+            alert('请选择要导入的JSON文件！');
+          }
+        });
+        
+        // 点击模态框外部关闭模态框
+        window.addEventListener('click', function(event) {
+          if (event.target === document.getElementById('import-export-modal')) {
+            document.getElementById('import-export-modal').style.display = 'none';
+          }
+        });
+        
+        // 加载并显示书籍
+        function loadAndDisplayBooks() {
+          const books = bookManager.getAllBooks();
+          const booksContainer = document.getElementById('books-container');
+          
+          // 清空容器
+          booksContainer.innerHTML = '';
+          
+          // 检查是否有书籍
+          if (books.length === 0) {
+            booksContainer.innerHTML = `
+              <div class="empty-state">
+                <i class="fas fa-book-open"></i>
+                <h3>还没有添加书籍</h3>
+                <p>点击"添加书籍"按钮开始记录你的阅读之旅</p>
+                <button class="btn btn-primary" id="add-first-book-btn">
+                  <i class="fas fa-plus"></i> 添加第一本书
+                </button>
+              </div>
+            `;
+            
+            // 添加第一本书按钮点击事件
+            document.getElementById('add-first-book-btn').addEventListener('click', function() {
+              window.location.href = 'pages/book-edit.html';
+            });
+            
+            return;
+          }
+          
+          // 渲染书籍
+          books.forEach(book => {
+            const bookElement = createBookElement(book);
+            booksContainer.appendChild(bookElement);
+          });
+        }
+        
+        // 创建书籍元素
+        function createBookElement(book) {
+          const isGridView = bookManager.getViewMode() === 'grid';
+          const element = document.createElement('div');
+          element.className = isGridView ? 'book-card' : 'book-item';
+          
+          // 格式化阅读日期
+          const formattedDate = new Date(book.readDate).toLocaleDateString('zh-CN', {
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric'
+          });
+          
+          // 生成星级评分
+          let ratingHtml = '';
+          for (let i = 1; i <= 5; i++) {
+            ratingHtml += `<i class="fas fa-star ${i <= book.rating ? 'active' : ''}"></i>`;
+          }
+          
+          // 获取笔记数量
+          const notesCount = book.notes ? book.notes.length : 0;
+          
+          // 设置元素内容
+          element.innerHTML = `
+            <div class="book-cover">
+              ${book.coverUrl ? 
+                `<img src="${book.coverUrl}" alt="${book.title}">` : 
+                `<div class="book-cover-placeholder">
+                  <i class="fas fa-book"></i>
+                  <span>${book.title}</span>
+                </div>`
+              }
+            </div>
+            <div class="book-info">
+              <div>
+                <h3 class="book-title">${book.title}</h3>
+                <div class="book-meta">
+                  <span class="book-author"><i class="fas fa-user"></i> ${book.author || '未知作者'}</span>
+                  <span class="book-date"><i class="fas fa-calendar-alt"></i> ${formattedDate}</span>
+                  <span class="book-status"><i class="fas fa-circle" style="font-size: 0.5rem;"></i> ${getBookStatusText(book.status)}</span>
+                </div>
+                <div class="book-rating">
+                  ${ratingHtml}
+                </div>
+                <p class="book-description">${book.description || '暂无描述'}</p>
+              </div>
+              <div class="book-actions">
+                <span class="book-notes-count">
+                  <i class="fas fa-sticky-note"></i> ${notesCount} 条笔记
+                </span>
+              </div>
+            </div>
+          `;
+          
+          // 添加点击事件
+          element.addEventListener('click', function() {
+            window.location.href = `pages/book-detail.html?id=${book.id}`;
+          });
+          
+          return element;
+        }
+        
+        // 切换视图
+        function switchView(mode) {
+          bookManager.setViewMode(mode);
+          
+          // 更新按钮状态
+          document.getElementById('list-view-btn').classList.toggle('active', mode === 'list');
+          document.getElementById('grid-view-btn').classList.toggle('active', mode === 'grid');
+          
+          // 更新容器类名
+          const booksContainer = document.getElementById('books-container');
+          booksContainer.className = mode === 'list' ? 'books-list' : 'books-grid';
+          
+          // 重新加载书籍
+          loadAndDisplayBooks();
+        }
+        
+        // 搜索书籍
+        function searchBooks(query) {
+          const books = bookManager.searchBooks(query);
+          const booksContainer = document.getElementById('books-container');
+          
+          // 清空容器
+          booksContainer.innerHTML = '';
+          
+          // 检查是否有搜索结果
+          if (books.length === 0) {
+            booksContainer.innerHTML = `
+              <div class="empty-state">
+                <i class="fas fa-search"></i>
+                <h3>未找到相关书籍</h3>
+                <p>请尝试使用其他关键词搜索</p>
+              </div>
+            `;
+            
+            return;
+          }
+          
+          // 渲染搜索结果
+          books.forEach(book => {
+            const bookElement = createBookElement(book);
+            booksContainer.appendChild(bookElement);
+          });
+        }
+        
+        // 获取书籍状态文本
+        function getBookStatusText(status) {
+          const statusMap = {
+            'reading': '阅读中',
+            'finished': '已读完',
+            'planned': '计划阅读'
+          };
+          
+          return statusMap[status] || '未知状态';
+        }
+        
+        // 初始化视图模式
+        if (bookManager.getViewMode() === 'grid') {
+          switchView('grid');
+        }
+        
+      } catch (e) {
+        console.log('22. BookManager实例初始化失败:', e.message);
+        console.error('BookManager初始化错误:', e);
+        
+        const booksContainer = document.getElementById('books-container');
+        booksContainer.innerHTML = `
+          <div class="empty-state">
+            <h3>初始化失败</h3>
+            <p>错误: ${e.message}</p>
+          </div>
+        `;
+      }
+      
+      console.log('23. DOMContentLoaded事件处理完成');
+    });
+  </script>
+</body>
+</html>

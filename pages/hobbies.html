@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>个人成长记录 - 兴趣爱好</title>
+  <!-- 引入Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- 引入样式文件 -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/hobbies.css">
+</head>
+<body>
+  <!-- 导航栏 -->
+  <nav class="navbar">
+    <div class="navbar-container">
+      <a href="../app.html" class="navbar-brand">
+        <i class="fas fa-leaf"></i> 个人成长记录
+      </a>
+      
+      <!-- 桌面端菜单 -->
+      <ul class="nav-menu">
+        <li class="nav-item">
+          <a href="../app.html" class="nav-link"><i class="fas fa-home"></i> 首页</a>
+        </li>
+        <li class="nav-item">
+          <a href="my.html" class="nav-link"><i class="fas fa-user"></i> 我的</a>
+        </li>
+        <li class="nav-item">
+          <a href="trips.html" class="nav-link"><i class="fas fa-map-marked-alt"></i> 旅程</a>
+        </li>
+        <li class="nav-item">
+          <a href="photos.html" class="nav-link"><i class="fas fa-images"></i> 相册</a>
+        </li>
+        <li class="nav-item">
+          <a href="books.html" class="nav-link"><i class="fas fa-book"></i> 读书</a>
+        </li>
+        <li class="nav-item">
+          <a href="hobbies.html" class="nav-link active"><i class="fas fa-paint-brush"></i> 兴趣爱好</a>
+        </li>
+        <li class="nav-item">
+          <a href="pets.html" class="nav-link"><i class="fas fa-paw"></i> 宠物</a>
+        </li>
+      </ul>
+      
+      <!-- 移动端汉堡菜单 -->
+      <button class="hamburger-menu" id="hamburger-menu">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- 主内容区域 -->
+  <main class="container">
+    <h2 class="section-title"><i class="fas fa-paint-brush"></i> 我的兴趣爱好</h2>
+    
+    <!-- 顶部介绍 -->
+    <div class="section-intro">
+      <p>探索我在各个领域的兴趣爱好，了解我的热情所在。点击任意卡片查看详细介绍、作品展示和成长历程。</p>
+    </div>
+    
+    <!-- 兴趣爱好列表 -->
+    <div id="hobbies-container" class="hobbies-container">
+      <!-- 兴趣爱好卡片将通过JavaScript动态加载 -->
+      <div class="loading">
+        <div class="loading-spinner"></div>
+        <p>加载中...</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- 引入数据存储管理模块 -->
+  <script src="../js/storage.js"></script>
+  <!-- 引入兴趣爱好数据生成脚本 -->
+  <script src="../js/generate-hobbies-data.js"></script>
+  <!-- 引入兴趣爱好功能逻辑 -->
+  <script src="../js/hobbies.js"></script>
+</body>
+</html>

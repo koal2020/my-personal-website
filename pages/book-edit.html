@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>个人成长记录 - 编辑书籍</title>
+  <!-- 引入Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- 引入ECharts -->
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+  <!-- 引入样式文件 -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/books.css">
+</head>
+<body>
+  <!-- 导航栏 -->
+  <nav class="navbar">
+    <div class="navbar-container">
+      <a href="../app.html" class="navbar-brand">
+        <i class="fas fa-leaf"></i> 个人成长记录
+      </a>
+      
+      <!-- 桌面端菜单 -->
+      <ul class="nav-menu">
+        <li class="nav-item">
+          <a href="../app.html" class="nav-link"><i class="fas fa-home"></i> 首页</a>
+        </li>
+        <li class="nav-item">
+          <a href="my.html" class="nav-link"><i class="fas fa-user"></i> 我的</a>
+        </li>
+        <li class="nav-item">
+          <a href="trips.html" class="nav-link"><i class="fas fa-map-marked-alt"></i> 旅程</a>
+        </li>
+        <li class="nav-item">
+          <a href="photos.html" class="nav-link"><i class="fas fa-images"></i> 相册</a>
+        </li>
+        <li class="nav-item">
+          <a href="books.html" class="nav-link active"><i class="fas fa-book"></i> 读书</a>
+        </li>
+        <li class="nav-item">
+          <a href="hobbies.html" class="nav-link"><i class="fas fa-paint-brush"></i> 兴趣爱好</a>
+        </li>
+        <li class="nav-item">
+          <a href="pets.html" class="nav-link"><i class="fas fa-paw"></i> 宠物</a>
+        </li>
+      </ul>
+      
+      <!-- 移动端汉堡菜单 -->
+      <button class="hamburger-menu" id="hamburger-menu">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- 主内容区域 -->
+  <main class="container">
+    <div class="top-actions">
+      <a href="books.html" class="btn btn-secondary" id="back-btn">
+        <i class="fas fa-arrow-left"></i> 返回
+      </a>
+    </div>
+    
+    <h2 class="section-title" id="page-title"><i class="fas fa-book"></i> 添加书籍</h2>
+    
+    <!-- 书籍编辑表单 -->
+    <form id="book-form" class="card">
+      <div class="form-group">
+        <label for="book-title">书名 <span class="required">*</span></label>
+        <input type="text" id="book-title" name="title" required placeholder="请输入书名">
+      </div>
+      
+      <div class="form-group">
+        <label for="book-author">作者</label>
+        <input type="text" id="book-author" name="author" placeholder="请输入作者姓名">
+      </div>
+      
+      <div class="form-group">
+        <label for="book-cover-url">封面图片URL</label>
+        <input type="text" id="book-cover-url" name="coverUrl" placeholder="请输入封面图片的URL地址">
+        <p class="form-hint">支持JPG、PNG、GIF等格式的图片链接</p>
+      </div>
+      
+      <div class="form-group">
+        <label for="book-rating">评分 <span class="required">*</span></label>
+        <div class="rating-selector" id="rating-selector">
+          <i class="fas fa-star" data-rating="1"></i>
+          <i class="fas fa-star" data-rating="2"></i>
+          <i class="fas fa-star" data-rating="3"></i>
+          <i class="fas fa-star" data-rating="4"></i>
+          <i class="fas fa-star" data-rating="5"></i>
+        </div>
+        <input type="hidden" id="book-rating" name="rating" value="0" required>
+      </div>
+      
+      <div class="form-group">
+        <label for="book-description">描述</label>
+        <textarea id="book-description" name="description" rows="4" placeholder="请输入书籍描述"></textarea>
+      </div>
+      
+      <div class="form-group">
+        <label for="book-read-date">阅读日期 <span class="required">*</span></label>
+        <input type="date" id="book-read-date" name="readDate" required>
+      </div>
+      
+      <div class="form-group">
+        <label for="book-status">阅读状态 <span class="required">*</span></label>
+        <select id="book-status" name="status" required>
+          <option value="reading">阅读中</option>
+          <option value="finished">已读完</option>
+          <option value="planned">计划阅读</option>
+        </select>
+      </div>
+      
+      <div class="form-actions">
+        <button type="button" class="btn btn-secondary" id="cancel-btn">
+          取消
+        </button>
+        <button type="submit" class="btn btn-primary" id="submit-btn">
+          <i class="fas fa-check"></i> 保存
+        </button>
+      </div>
+    </form>
+  </main>
+
+  <!-- 引入JavaScript文件 -->
+  <script src="../js/storage.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/books.js"></script>
+  <script>
+    // 页面加载完成后执行
+    document.addEventListener('DOMContentLoaded', function() {
+      // 初始化BookManager
+      const bookManager = new BookManager();
+      
+      // 获取URL中的书籍ID
+      const urlParams = new URLSearchParams(window.location.search);
+      const bookId = urlParams.get('id');
+      
+      // 设置今天的日期为默认阅读日期
+      const today = new Date().toISOString().split('T')[0];
+      document.getElementById('book-read-date').value = today;
+      
+      // 如果是编辑模式，加载书籍数据
+      if (bookId) {
+        loadBookData();
+        document.getElementById('page-title').innerHTML = '<i class="fas fa-edit"></i> 编辑书籍';
+        document.getElementById('submit-btn').innerHTML = '<i class="fas fa-check"></i> 更新';
+      }
+      
+      // 初始化评分选择器
+      initRatingSelector();
+      
+      // 表单提交事件
+      document.getElementById('book-form').addEventListener('submit', function(event) {
+        event.preventDefault();
+        saveBook();
+      });
+      
+      // 取消按钮点击事件
+      document.getElementById('cancel-btn').addEventListener('click', function() {
+        goBack();
+      });
+      
+      // 返回按钮点击事件
+      document.getElementById('back-btn').addEventListener('click', function(event) {
+        event.preventDefault();
+        goBack();
+      });
+      
+      // 加载书籍数据
+      function loadBookData() {
+        const book = bookManager.getBookById(bookId);
+        
+        if (!book) {
+          alert('书籍不存在！');
+          window.location.href = 'books.html';
+          return;
+        }
+        
+        // 填充表单数据
+        document.getElementById('book-title').value = book.title;
+        document.getElementById('book-author').value = book.author || '';
+        document.getElementById('book-cover-url').value = book.coverUrl || '';
+        document.getElementById('book-rating').value = book.rating || 0;
+        document.getElementById('book-description').value = book.description || '';
+        document.getElementById('book-read-date').value = book.readDate || today;
+        document.getElementById('book-status').value = book.status || 'reading';
+        
+        // 更新评分显示
+        updateRatingDisplay(book.rating || 0);
+      }
+      
+      // 初始化评分选择器
+      function initRatingSelector() {
+        const ratingSelector = document.getElementById('rating-selector');
+        const stars = ratingSelector.querySelectorAll('i');
+        
+        stars.forEach(star => {
+          // 鼠标悬停事件
+          star.addEventListener('mouseenter', function() {
+            const rating = parseInt(this.dataset.rating);
+            updateRatingDisplay(rating);
+          });
+          
+          // 鼠标离开事件
+          ratingSelector.addEventListener('mouseleave', function() {
+            const currentRating = parseInt(document.getElementById('book-rating').value);
+            updateRatingDisplay(currentRating);
+          });
+          
+          // 点击事件
+          star.addEventListener('click', function() {
+            const rating = parseInt(this.dataset.rating);
+            document.getElementById('book-rating').value = rating;
+          });
+        });
+      }
+      
+      // 更新评分显示
+      function updateRatingDisplay(rating) {
+        const stars = document.querySelectorAll('#rating-selector i');
+        
+        stars.forEach(star => {
+          const starRating = parseInt(star.dataset.rating);
+          star.classList.toggle('active', starRating <= rating);
+        });
+      }
+      
+      // 保存书籍
+      function saveBook() {
+        // 获取表单数据
+        const bookData = {
+          title: document.getElementById('book-title').value.trim(),
+          author: document.getElementById('book-author').value.trim(),
+          coverUrl: document.getElementById('book-cover-url').value.trim(),
+          rating: parseInt(document.getElementById('book-rating').value),
+          description: document.getElementById('book-description').value.trim(),
+          readDate: document.getElementById('book-read-date').value,
+          status: document.getElementById('book-status').value
+        };
+        
+        // 验证必填字段
+        if (!bookData.title) {
+          alert('请输入书名！');
+          document.getElementById('book-title').focus();
+          return;
+        }
+        
+        if (bookData.rating < 1) {
+          alert('请为书籍评分！');
+          return;
+        }
+        
+        if (!bookData.readDate) {
+          alert('请选择阅读日期！');
+          document.getElementById('book-read-date').focus();
+          return;
+        }
+        
+        // 保存或更新书籍
+        if (bookId) {
+          // 更新现有书籍
+          if (bookManager.updateBook(bookId, bookData)) {
+            alert('书籍更新成功！');
+            // 如果是从详情页来的，返回详情页；否则返回书单页
+            if (document.referrer.includes('book-detail.html')) {
+              window.location.href = `book-detail.html?id=${bookId}`;
+            } else {
+              window.location.href = 'books.html';
+            }
+          } else {
+            alert('书籍更新失败！');
+          }
+        } else {
+          // 添加新书
+          if (bookManager.addBook(bookData)) {
+            alert('书籍添加成功！');
+            window.location.href = 'books.html';
+          } else {
+            alert('书籍添加失败！');
+          }
+        }
+      }
+      
+      // 返回上一页或书单页
+      function goBack() {
+        // 如果是编辑模式，检查是否有修改
+        if (bookId && hasFormChanges()) {
+          if (confirm('你有未保存的修改，确定要离开吗？')) {
+            window.history.back();
+          }
+        } else {
+          window.history.back();
+        }
+      }
+      
+      // 检查表单是否有修改
+      function hasFormChanges() {
+        if (!bookId) return false;
+        
+        const book = bookManager.getBookById(bookId);
+        if (!book) return false;
+        
+        return (
+          document.getElementById('book-title').value !== book.title ||
+          document.getElementById('book-author').value !== (book.author || '') ||
+          document.getElementById('book-cover-url').value !== (book.coverUrl || '') ||
+          parseInt(document.getElementById('book-rating').value) !== (book.rating || 0) ||
+          document.getElementById('book-description').value !== (book.description || '') ||
+          document.getElementById('book-read-date').value !== (book.readDate || today) ||
+          document.getElementById('book-status').value !== (book.status || 'reading')
+        );
+      }
+      
+      // 监听页面关闭事件，提示未保存的修改
+      window.addEventListener('beforeunload', function(event) {
+        if (bookId && hasFormChanges()) {
+          event.preventDefault();
+          event.returnValue = '';
+          return '';
+        }
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>修复相册缓存问题</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 50px;
+    }
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 20px;
+      background-color: #f8f9fa;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+    .btn {
+      padding: 10px 20px;
+      background-color: #667eea;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 16px;
+      margin: 5px;
+    }
+    .btn:hover {
+      background-color: #5a67d8;
+    }
+    .btn.secondary {
+      background-color: #6c757d;
+    }
+    .btn.secondary:hover {
+      background-color: #545b62;
+    }
+    .log {
+      margin-top: 20px;
+      text-align: left;
+      background-color: #fff;
+      padding: 10px;
+      border-radius: 4px;
+      border: 1px solid #ddd;
+      max-height: 300px;
+      overflow-y: auto;
+    }
+    .version {
+      font-size: 12px;
+      color: #6c757d;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>修复相册缓存问题</h1>
+    <p>这个工具将帮助您清除浏览器缓存和localStorage数据，以解决相册页面的编码错误问题。</p>
+    <div>
+      <button class="btn" onclick="fixPhotosIssue()">执行完整修复</button>
+      <button class="btn secondary" onclick="clearLocalStorageOnly()">仅清除LocalStorage</button>
+      <button class="btn secondary" onclick="openPhotosPage()">直接打开相册</button>
+    </div>
+    <div class="log" id="log"></div>
+    <div class="version">版本: 20251004.1</div>
+  </div>
+
+  <script>
+    function log(message) {
+      const logElement = document.getElementById('log');
+      logElement.innerHTML += message + '<br>';
+      logElement.scrollTop = logElement.scrollHeight;
+      console.log(message);
+    }
+
+    function clearLocalStorageOnly() {
+      log('开始清除LocalStorage数据...');
+      
+      // 清除localStorage中的照片数据
+      try {
+        // 尝试清除storage.js中定义的键名
+        if (typeof Storage !== 'undefined') {
+          // 清除可能的照片相关数据
+          const photoKeys = [
+            'personal_growth_photos',
+            'personal_growth_liked_photos',
+            'photos',
+            'likedPhotos'
+          ];
+          
+          photoKeys.forEach(key => {
+            if (localStorage.getItem(key)) {
+              localStorage.removeItem(key);
+              log(`已清除localStorage中的键: ${key}`);
+            }
+          });
+          
+          log('所有照片相关数据已清除');
+        }
+      } catch (error) {
+        log(`清除localStorage时出错: ${error.message}`);
+      }
+      
+      log('LocalStorage清理完成！');
+    }
+
+    function fixPhotosIssue() {
+      log('开始执行完整修复...');
+      
+      // 清除localStorage中的照片数据
+      clearLocalStorageOnly();
+      
+      // 强制刷新页面，避免使用缓存
+      setTimeout(() => {
+        log('即将强制刷新页面，清除浏览器缓存...');
+        location.reload(true); // 强制刷新，不使用缓存
+      }, 1000);
+    }
+
+    function openPhotosPage() {
+      log('即将打开相册页面...');
+      // 使用带时间戳的URL强制加载最新版本
+      window.location.href = './pages/photos.html?version=20251004.1&timestamp=' + Date.now();
+    }
+
+    // 页面加载时自动执行一些清理工作
+    window.addEventListener('load', function() {
+      log('修复工具页面已加载');
+      log('建议：先点击"执行完整修复"，然后点击"直接打开相册"');
+    });
+  </script>
+</body>
+</html>

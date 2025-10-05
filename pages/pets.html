@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>宠物 - 个人网站</title>
+    <!-- 引入Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- 引入ECharts -->
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <!-- 引入全局样式 -->
+    <link rel="stylesheet" href="../css/style.css">
+    <!-- 引入宠物模块样式 -->
+    <link rel="stylesheet" href="../css/pets.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="../app.html" class="navbar-brand">
+                <i class="fas fa-leaf"></i> 个人成长记录
+            </a>
+            
+            <!-- 桌面端菜单 -->
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="../app.html" class="nav-link"><i class="fas fa-home"></i> 首页</a>
+                </li>
+                <li class="nav-item">
+                    <a href="my.html" class="nav-link"><i class="fas fa-user"></i> 我的</a>
+                </li>
+                <li class="nav-item">
+                    <a href="trips.html" class="nav-link"><i class="fas fa-map-marked-alt"></i> 旅程</a>
+                </li>
+                <li class="nav-item">
+                    <a href="photos.html" class="nav-link"><i class="fas fa-images"></i> 相册</a>
+                </li>
+                <li class="nav-item">
+                    <a href="books.html" class="nav-link"><i class="fas fa-book"></i> 读书</a>
+                </li>
+                <li class="nav-item">
+                    <a href="hobbies.html" class="nav-link"><i class="fas fa-paint-brush"></i> 兴趣爱好</a>
+                </li>
+                <li class="nav-item">
+                    <a href="pets.html" class="nav-link active"><i class="fas fa-paw"></i> 宠物</a>
+                </li>
+            </ul>
+            
+            <!-- 移动端汉堡菜单 -->
+            <button class="hamburger-menu" id="hamburger-menu">
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- 移动端菜单 -->
+    <ul class="nav-menu">
+        <li class="nav-item"><a href="../app.html" class="nav-link"><i class="fas fa-home"></i> 首页</a></li>
+        <li class="nav-item"><a href="my.html" class="nav-link"><i class="fas fa-user"></i> 我的</a></li>
+        <li class="nav-item"><a href="trips.html" class="nav-link"><i class="fas fa-map-marked-alt"></i> 旅程</a></li>
+        <li class="nav-item"><a href="photos.html" class="nav-link"><i class="fas fa-images"></i> 相册</a></li>
+        <li class="nav-item"><a href="books.html" class="nav-link"><i class="fas fa-book"></i> 读书</a></li>
+        <li class="nav-item"><a href="hobbies.html" class="nav-link"><i class="fas fa-paint-brush"></i> 兴趣爱好</a></li>
+        <li class="nav-item"><a href="pets.html" class="nav-link active"><i class="fas fa-paw"></i> 宠物</a></li>
+    </ul>
+            <li><a href="books.html"><i class="fas fa-book"></i> 读书</a></li>
+            <li><a href="hobbies.html"><i class="fas fa-paint-brush"></i> 兴趣爱好</a></li>
+            <li><a href="pets.html" class="active"><i class="fas fa-paw"></i> 宠物</a></li>
+            <li><a href="trips.html"><i class="fas fa-map-marked-alt"></i> 旅行</a></li>
+        </ul>
+    </div>
+
+    <!-- 主内容区域 -->
+    <main class="container">
+        <div class="page-header">
+            <h1>宠物日记</h1>
+            <p>记录我和宠物的美好时光</p>
+        </div>
+
+        <!-- 宠物模块容器 -->
+        <div class="pets-container">
+            <!-- Tab导航 -->
+            <div class="pets-tabs">
+                <button class="tab-button active" data-tab="profile">
+                    <i class="fas fa-id-card"></i>
+                    <span>档案</span>
+                </button>
+                <button class="tab-button" data-tab="growth">
+                    <i class="fas fa-chart-line"></i>
+                    <span>成长记录</span>
+                </button>
+                <button class="tab-button" data-tab="photos">
+                    <i class="fas fa-images"></i>
+                    <span>照片合集</span>
+                </button>
+                <button class="tab-button" data-tab="daily">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>日常点滴</span>
+                </button>
+            </div>
+
+            <!-- Tab内容：档案 -->
+            <div id="profile-tab" class="tab-content active">
+                <div class="pet-profile">
+                    <div class="pet-info-card">
+                        <!-- 宠物基本信息将通过JS动态渲染 -->
+                    </div>
+                    <div class="weight-chart-container">
+                        <h3 class="weight-chart-title">体重成长曲线</h3>
+                        <div id="weight-chart"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab内容：成长记录 -->
+            <div id="growth-tab" class="tab-content">
+                <div class="growth-records">
+                    <div class="growth-records-header">
+                        <h3 class="growth-records-title">成长历程</h3>
+                        <button class="add-record-btn">
+                            <i class="fas fa-plus"></i>
+                            <span>添加记录</span>
+                        </button>
+                    </div>
+                    <div class="timeline">
+                        <!-- 成长记录将通过JS动态渲染 -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab内容：照片合集 -->
+            <div id="photos-tab" class="tab-content">
+                <div class="photo-collection">
+                    <div class="photo-collection-header">
+                        <h3 class="photo-collection-title">精彩瞬间</h3>
+                        <div class="filter-controls">
+                            <select class="filter-select" id="photo-filter">
+                                <option value="all">全部</option>
+                                <option value="newest">最新</option>
+                                <option value="most-liked">最多点赞</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="photo-masonry">
+                        <!-- 照片将通过JS动态渲染 -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab内容：日常点滴 -->
+            <div id="daily-tab" class="tab-content">
+                <div class="daily-records">
+                    <div class="daily-records-header">
+                        <h3 class="daily-records-title">生活记录</h3>
+                        <div class="search-bar">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="diary-search" placeholder="搜索日记...">
+                        </div>
+                    </div>
+                    
+                    <!-- 月历视图 -->
+                    <div class="calendar">
+                        <div class="calendar-header">
+                            <div class="calendar-month"></div>
+                            <div class="calendar-nav">
+                                <button class="calendar-nav-btn calendar-prev">
+                                    <i class="fas fa-chevron-left"></i>
+                                </button>
+                                <button class="calendar-nav-btn calendar-next">
+                                    <i class="fas fa-chevron-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="calendar-weekdays">
+                            <div>日</div>
+                            <div>一</div>
+                            <div>二</div>
+                            <div>三</div>
+                            <div>四</div>
+                            <div>五</div>
+                            <div>六</div>
+                        </div>
+                        <div class="calendar-days">
+                            <!-- 日历将通过JS动态渲染 -->
+                        </div>
+                    </div>
+
+                    <!-- 日记列表 -->
+                    <div class="diary-list">
+                        <!-- 日记将通过JS动态渲染 -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <h3>个人网站</h3>
+                    <p>记录生活，分享美好</p>
+                </div>
+                <div class="footer-links">
+                    <ul>
+                        <li><a href="../index.html">首页</a></li>
+                        <li><a href="books.html">读书</a></li>
+                        <li><a href="hobbies.html">兴趣爱好</a></li>
+                        <li><a href="pets.html">宠物</a></li>
+                        <li><a href="trips.html">旅行</a></li>
+                    </ul>
+                </div>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-weixin"></i></a>
+                    <a href="#"><i class="fab fa-weibo"></i></a>
+                    <a href="#"><i class="fab fa-github"></i></a>
+                </div>
+            </div>
+            <div class="footer-copyright">
+                <p>&copy; 2023 个人网站. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 模态框 -->
+    <div class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title"></h3>
+                <button class="modal-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <!-- 模态框内容将通过JS动态渲染 -->
+            </div>
+            <div class="form-actions">
+                <button class="secondary-btn modal-cancel">取消</button>
+                <button class="primary-btn modal-submit">确定</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 引入存储管理工具 -->
+    <script src="../js/storage.js"></script>
+    <!-- 引入宠物数据生成工具 -->
+    <script src="../js/generate-pets-data.js"></script>
+    <!-- 引入宠物模块主脚本 -->
+    <script src="../js/pets.js"></script>
+    <!-- 引入宠物照片查看器 -->
+    <script src="../js/pet-photo-viewer.js"></script>
+</body>
+</html>

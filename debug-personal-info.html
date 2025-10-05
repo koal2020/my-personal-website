@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>个人信息测试工具</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 2rem;
+      line-height: 1.6;
+    }
+    .card {
+      background-color: #fff;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      padding: 2rem;
+      margin-bottom: 2rem;
+    }
+    h1, h2 {
+      color: #333;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 1.5rem;
+      background-color: #667eea;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      margin-right: 1rem;
+    }
+    .btn:hover {
+      background-color: #5a67d8;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+    .btn-secondary {
+      background-color: #6c757d;
+    }
+    .btn-secondary:hover {
+      background-color: #5a6268;
+    }
+    #log-container {
+      background-color: #f8f9fa;
+      padding: 1rem;
+      border-radius: 4px;
+      margin-top: 1rem;
+      max-height: 300px;
+      overflow-y: auto;
+      font-family: 'Courier New', Courier, monospace;
+      white-space: pre-wrap;
+    }
+    .step {
+      margin-bottom: 1.5rem;
+    }
+    .step-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      background-color: #667eea;
+      color: white;
+      border-radius: 50%;
+      margin-right: 0.5rem;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1><i class="fas fa-tools"></i> 个人信息测试工具</h1>
+    <p>这个工具可以帮助您测试和验证"我的"页面中的默认个人信息设置。</p>
+    
+    <div class="step">
+      <h3><span class="step-number">1</span> 查看当前存储的用户信息</h3>
+      <button id="view-storage-btn" class="btn">查看存储信息</button>
+    </div>
+    
+    <div class="step">
+      <h3><span class="step-number">2</span> 清除当前用户信息</h3>
+      <button id="clear-storage-btn" class="btn btn-secondary">清除存储信息</button>
+    </div>
+    
+    <div class="step">
+      <h3><span class="step-number">3</span> 验证默认信息</h3>
+      <a href="pages/my.html" class="btn" target="_blank">打开"我的"页面 <i class="fas fa-external-link-alt"></i></a>
+    </div>
+    
+    <div id="log-container"></div>
+  </div>
+
+  <script>
+    // 获取DOM元素
+    const viewStorageBtn = document.getElementById('view-storage-btn');
+    const clearStorageBtn = document.getElementById('clear-storage-btn');
+    const logContainer = document.getElementById('log-container');
+    
+    // 日志函数
+    function log(message) {
+      const timestamp = new Date().toLocaleTimeString();
+      const logEntry = `[${timestamp}] ${message}\n`;
+      logContainer.textContent += logEntry;
+      logContainer.scrollTop = logContainer.scrollHeight;
+    }
+    
+    // 查看存储信息
+    viewStorageBtn.addEventListener('click', function() {
+      try {
+        const userInfo = localStorage.getItem('personal_growth_user_info');
+        if (userInfo) {
+          log('当前存储的用户信息:');
+          log(JSON.stringify(JSON.parse(userInfo), null, 2));
+        } else {
+          log('未找到存储的用户信息');
+        }
+      } catch (error) {
+        log('查看存储信息时出错: ' + error.message);
+      }
+    });
+    
+    // 清除存储信息
+    clearStorageBtn.addEventListener('click', function() {
+      if (confirm('确定要清除存储的用户信息吗？这将使"我的"页面下次加载时使用默认信息。')) {
+        try {
+          localStorage.removeItem('personal_growth_user_info');
+          log('已清除存储的用户信息');
+        } catch (error) {
+          log('清除存储信息时出错: ' + error.message);
+        }
+      }
+    });
+    
+    // 初始化日志
+    log('测试工具已加载。请按照步骤操作以验证个人信息设置。');
+  </script>
+</body>
+</html>

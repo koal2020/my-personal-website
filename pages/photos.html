@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>个人成长记录 - 相册</title>
+  <!-- 引入Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- 引入样式文件 -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/photos.css">
+</head>
+<body>
+  <!-- 导航栏 -->
+  <nav class="navbar">
+    <div class="navbar-container">
+      <a href="../app.html" class="navbar-brand">
+        <i class="fas fa-leaf"></i> 个人成长记录
+      </a>
+      
+      <!-- 桌面端菜单 -->
+      <ul class="nav-menu">
+        <li class="nav-item">
+          <a href="../app.html" class="nav-link"><i class="fas fa-home"></i> 首页</a>
+        </li>
+        <li class="nav-item">
+          <a href="my.html" class="nav-link"><i class="fas fa-user"></i> 我的</a>
+        </li>
+        <li class="nav-item">
+          <a href="trips.html" class="nav-link"><i class="fas fa-map-marked-alt"></i> 旅程</a>
+        </li>
+        <li class="nav-item">
+          <a href="photos.html" class="nav-link active"><i class="fas fa-images"></i> 相册</a>
+        </li>
+        <li class="nav-item">
+          <a href="books.html" class="nav-link"><i class="fas fa-book"></i> 读书</a>
+        </li>
+        <li class="nav-item">
+          <a href="hobbies.html" class="nav-link"><i class="fas fa-paint-brush"></i> 兴趣爱好</a>
+        </li>
+        <li class="nav-item">
+          <a href="pets.html" class="nav-link"><i class="fas fa-paw"></i> 宠物</a>
+        </li>
+      </ul>
+      
+      <!-- 移动端汉堡菜单 -->
+      <button class="hamburger-menu" id="hamburger-menu">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- 主内容区域 -->
+  <main class="container">
+    <!-- 相册头部 -->
+    <div class="photos-header">
+      <h2 class="section-title"><i class="fas fa-images"></i> 我的相册</h2>
+      
+      <!-- 相册分类切换 -->
+      <div class="photo-categories">
+        <button class="category-btn active" data-category="all">全部照片</button>
+        <button class="category-btn" data-category="liked">已点赞</button>
+        <!-- 其他分类按钮将由JavaScript动态添加 -->
+      </div>
+      
+      <!-- 标签筛选 -->
+      <div class="photo-tags">
+        <span class="tags-label">标签筛选:</span>
+        <div class="tags-container">
+          <!-- 标签将由JavaScript动态添加 -->
+        </div>
+      </div>
+      
+      <!-- 添加照片按钮 -->
+      <button id="add-photo-btn" class="btn-primary">
+        <i class="fas fa-plus"></i> 添加照片
+      </button>
+      <input type="file" id="photo-input" accept="image/*" style="display: none;">
+    </div>
+
+    <!-- 相册内容 - 瀑布流布局 -->
+    <div class="photos-container">
+      <!-- 瀑布流列 -->
+      <div class="photo-column"></div>
+      <div class="photo-column"></div>
+      <div class="photo-column"></div>
+      
+      <!-- 加载更多提示 -->
+      <div class="load-more" id="load-more">
+        <span>滚动加载更多...</span>
+      </div>
+    </div>
+  </main>
+
+  <!-- 大图查看弹窗 -->
+  <div class="photo-modal" id="photo-modal">
+    <div class="modal-content">
+      <button class="close-btn" id="close-modal">&times;</button>
+      <div class="modal-photo-container">
+        <img id="modal-photo" src="" alt="大图查看">
+      </div>
+      <div class="modal-photo-info">
+        <div class="photo-meta">
+          <span id="photo-category" class="category-tag"></span>
+          <div id="photo-tags" class="photo-tags-list"></div>
+        </div>
+        <button id="like-btn" class="like-btn">
+          <i class="far fa-heart"></i>
+          <span id="like-count">0</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 引入JavaScript文件 -->
+  <script src="../js/storage.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/photos_v2.js"></script>
+</body>
+</html>

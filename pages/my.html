@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>个人成长记录 - 我的</title>
+  <!-- 引入Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- 引入ECharts -->
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+  <!-- 引入样式文件 -->
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <!-- 导航栏 -->
+  <nav class="navbar">
+    <div class="navbar-container">
+      <a href="../app.html" class="navbar-brand">
+        <i class="fas fa-leaf"></i> 个人成长记录
+      </a>
+      
+      <!-- 桌面端菜单 -->
+      <ul class="nav-menu">
+        <li class="nav-item">
+          <a href="../app.html" class="nav-link"><i class="fas fa-home"></i> 首页</a>
+        </li>
+        <li class="nav-item">
+          <a href="my.html" class="nav-link active"><i class="fas fa-user"></i> 我的</a>
+        </li>
+        <li class="nav-item">
+          <a href="trips.html" class="nav-link"><i class="fas fa-map-marked-alt"></i> 旅程</a>
+        </li>
+        <li class="nav-item">
+          <a href="photos.html" class="nav-link"><i class="fas fa-images"></i> 相册</a>
+        </li>
+        <li class="nav-item">
+          <a href="books.html" class="nav-link"><i class="fas fa-book"></i> 读书</a>
+        </li>
+        <li class="nav-item">
+          <a href="hobbies.html" class="nav-link"><i class="fas fa-paint-brush"></i> 兴趣爱好</a>
+        </li>
+        <li class="nav-item">
+          <a href="pets.html" class="nav-link"><i class="fas fa-paw"></i> 宠物</a>
+        </li>
+      </ul>
+      
+      <!-- 移动端汉堡菜单 -->
+      <button class="hamburger-menu" id="hamburger-menu">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- 主内容区域 -->
+  <main class="container">
+    <div class="card">
+      <h2 class="section-title"><i class="fas fa-user"></i> 个人信息</h2>
+      
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 1.5rem;">
+        <!-- 头像 -->
+        <div style="position: relative;">
+          <div id="avatar" style="width: 150px; height: 150px; border-radius: 50%; background-color: #e0e0e0; display: flex; justify-content: center; align-items: center; overflow: hidden;">
+            <i class="fas fa-user" style="font-size: 5rem; color: #999;"></i>
+          </div>
+          <button id="change-avatar" style="position: absolute; bottom: 0; right: 0; background-color: #667eea; color: white; border: none; border-radius: 50%; width: 36px; height: 36px; cursor: pointer; display: flex; justify-content: center; align-items: center; transition: background-color 0.3s ease;">
+            <i class="fas fa-camera"></i>
+          </button>
+          <input type="file" id="avatar-input" accept="image/*" style="display: none;">
+        </div>
+        
+        <!-- 个人信息表单 -->
+        <div style="width: 100%; max-width: 500px;">
+          <div style="display: grid; grid-template-columns: 1fr; gap: 1rem;">
+            <div>
+              <label for="nickname" style="display: block; margin-bottom: 0.5rem; font-weight: 500;">昵称</label>
+              <input type="text" id="nickname" placeholder="请输入昵称" class="form-input">
+            </div>
+            
+            <div>
+              <label for="birthday" style="display: block; margin-bottom: 0.5rem; font-weight: 500;">出生年月</label>
+              <input type="date" id="birthday" class="form-input">
+            </div>
+            
+            <div>
+              <label for="city" style="display: block; margin-bottom: 0.5rem; font-weight: 500;">所在城市</label>
+              <input type="text" id="city" placeholder="请输入所在城市" class="form-input">
+            </div>
+            
+            <div>
+              <label for="bio" style="display: block; margin-bottom: 0.5rem; font-weight: 500;">个性签名</label>
+              <textarea id="bio" rows="3" placeholder="请输入个性签名" class="form-input"></textarea>
+            </div>
+            
+            <div style="display: flex; gap: 1rem;">
+              <button id="save-btn" class="btn-primary" style="flex: 1;">保存</button>
+              <button id="edit-btn" class="btn-secondary" style="flex: 1;">编辑</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- 数据管理 -->
+    <div class="card">
+      <h3><i class="fas fa-database"></i> 数据管理</h3>
+      <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+        <button id="export-data" class="btn-primary">
+          <i class="fas fa-download"></i> 导出数据
+        </button>
+        <button id="import-data" class="btn-secondary">
+          <i class="fas fa-upload"></i> 导入数据
+        </button>
+        <input type="file" id="import-input" accept=".json" style="display: none;">
+      </div>
+    </div>
+  </main>
+
+  <!-- 引入JavaScript文件 -->
+  <script src="../js/storage.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/my.js"></script>
+</body>
+</html>

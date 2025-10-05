@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>个人成长记录 - 书籍详情</title>
+  <!-- 引入Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- 引入ECharts -->
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+  <!-- 引入样式文件 -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/books.css">
+</head>
+<body>
+  <!-- 导航栏 -->
+  <nav class="navbar">
+    <div class="navbar-container">
+      <a href="../app.html" class="navbar-brand">
+        <i class="fas fa-leaf"></i> 个人成长记录
+      </a>
+      
+      <!-- 桌面端菜单 -->
+      <ul class="nav-menu">
+        <li class="nav-item">
+          <a href="../app.html" class="nav-link"><i class="fas fa-home"></i> 首页</a>
+        </li>
+        <li class="nav-item">
+          <a href="my.html" class="nav-link"><i class="fas fa-user"></i> 我的</a>
+        </li>
+        <li class="nav-item">
+          <a href="trips.html" class="nav-link"><i class="fas fa-map-marked-alt"></i> 旅程</a>
+        </li>
+        <li class="nav-item">
+          <a href="photos.html" class="nav-link"><i class="fas fa-images"></i> 相册</a>
+        </li>
+        <li class="nav-item">
+          <a href="books.html" class="nav-link active"><i class="fas fa-book"></i> 读书</a>
+        </li>
+        <li class="nav-item">
+          <a href="hobbies.html" class="nav-link"><i class="fas fa-paint-brush"></i> 兴趣爱好</a>
+        </li>
+        <li class="nav-item">
+          <a href="pets.html" class="nav-link"><i class="fas fa-paw"></i> 宠物</a>
+        </li>
+      </ul>
+      
+      <!-- 移动端汉堡菜单 -->
+      <button class="hamburger-menu" id="hamburger-menu">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- 主内容区域 -->
+  <main class="container">
+    <div class="top-actions">
+      <a href="books.html" class="btn btn-secondary">
+        <i class="fas fa-arrow-left"></i> 返回书单
+      </a>
+      <div class="action-buttons">
+        <button class="btn btn-secondary" id="edit-book-btn">
+          <i class="fas fa-edit"></i> 编辑书籍
+        </button>
+        <button class="btn btn-danger" id="delete-book-btn">
+          <i class="fas fa-trash-alt"></i> 删除书籍
+        </button>
+      </div>
+    </div>
+    
+    <!-- 书籍详情 -->
+    <div id="book-detail-container" class="card">
+      <!-- 书籍详情将通过JavaScript动态加载 -->
+      <div class="loading"></div>
+    </div>
+    
+    <!-- 读书笔记区域 -->
+    <div class="notes-section">
+      <h3 class="section-title"><i class="fas fa-sticky-note"></i> 读书笔记</h3>
+      
+      <!-- 笔记输入框 -->
+      <div class="note-input-section">
+        <textarea id="note-input" class="note-input" placeholder="记录你的读书心得..."></textarea>
+        <div class="note-input-actions">
+          <button class="btn btn-secondary" id="cancel-note-btn">
+            取消
+          </button>
+          <button class="btn btn-primary" id="save-note-btn">
+            <i class="fas fa-check"></i> 保存笔记
+          </button>
+        </div>
+      </div>
+      
+      <!-- 笔记列表 -->
+      <div id="notes-list" class="notes-list">
+        <!-- 笔记将通过JavaScript动态加载 -->
+        <div class="loading"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- 确认删除模态框 -->
+  <div id="confirm-delete-modal" class="modal" style="display: none;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>确认删除</h3>
+        <button class="close-btn" id="close-delete-modal-btn">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p>确定要删除这本书吗？此操作不可撤销，所有相关的读书笔记也将被删除。</p>
+        <div class="modal-actions">
+          <button class="btn btn-secondary" id="cancel-delete-btn">
+            取消
+          </button>
+          <button class="btn btn-danger" id="confirm-delete-btn">
+            <i class="fas fa-trash-alt"></i> 确认删除
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 引入JavaScript文件 -->
+  <script src="../js/storage.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/books.js"></script>
+  <script>
+    // 页面加载完成后执行
+    document.addEventListener('DOMContentLoaded', function() {
+      // 初始化BookManager
+      const bookManager = new BookManager();
+      
+      // 获取URL中的书籍ID
+      const urlParams = new URLSearchParams(window.location.search);
+      const bookId = urlParams.get('id');
+      
+      if (!bookId) {
+        // 如果没有ID，显示错误并返回书单页面
+        document.getElementById('book-detail-container').innerHTML = `
+          <div class="empty-state">
+            <i class="fas fa-exclamation-triangle"></i>
+            <h3>书籍不存在</h3>
+            <p>请选择有效的书籍</p>
+            <a href="books.html" class="btn btn-primary">
+              <i class="fas fa-arrow-left"></i> 返回书单
+            </a>
+          </div>
+        `;
+        return;
+      }
+      
+      // 加载并显示书籍详情
+      loadAndDisplayBookDetail();
+      
+      // 加载并显示读书笔记
+      loadAndDisplayNotes();
+      
+      // 编辑书籍按钮点击事件
+      document.getElementById('edit-book-btn').addEventListener('click', function() {
+        window.location.href = `book-edit.html?id=${bookId}`;
+      });
+      
+      // 删除书籍按钮点击事件
+      document.getElementById('delete-book-btn').addEventListener('click', function() {
+        document.getElementById('confirm-delete-modal').style.display = 'block';
+      });
+      
+      // 关闭删除模态框按钮点击事件
+      document.getElementById('close-delete-modal-btn').addEventListener('click', function() {
+        document.getElementById('confirm-delete-modal').style.display = 'none';
+      });
+      
+      // 取消删除按钮点击事件
+      document.getElementById('cancel-delete-btn').addEventListener('click', function() {
+        document.getElementById('confirm-delete-modal').style.display = 'none';
+      });
+      
+      // 确认删除按钮点击事件
+      document.getElementById('confirm-delete-btn').addEventListener('click', function() {
+        if (bookManager.deleteBook(bookId)) {
+          alert('书籍删除成功！');
+          window.location.href = 'books.html';
+        } else {
+          alert('书籍删除失败！');
+        }
+      });
+      
+      // 保存笔记按钮点击事件
+      document.getElementById('save-note-btn').addEventListener('click', function() {
+        saveNote();
+      });
+      
+      // 取消笔记按钮点击事件
+      document.getElementById('cancel-note-btn').addEventListener('click', function() {
+        cancelNote();
+      });
+      
+      // 笔记输入框回车事件
+      document.getElementById('note-input').addEventListener('keydown', function(event) {
+        // Ctrl+Enter 保存笔记
+        if (event.ctrlKey && event.key === 'Enter') {
+          event.preventDefault();
+          saveNote();
+        }
+      });
+      
+      // 点击模态框外部关闭模态框
+      window.addEventListener('click', function(event) {
+        if (event.target === document.getElementById('confirm-delete-modal')) {
+          document.getElementById('confirm-delete-modal').style.display = 'none';
+        }
+      });
+      
+      // 加载并显示书籍详情
+      function loadAndDisplayBookDetail() {
+        const book = bookManager.getBookById(bookId);
+        const bookDetailContainer = document.getElementById('book-detail-container');
+        
+        if (!book) {
+          bookDetailContainer.innerHTML = `
+            <div class="empty-state">
+              <i class="fas fa-exclamation-triangle"></i>
+              <h3>书籍不存在</h3>
+              <p>该书籍可能已被删除</p>
+              <a href="books.html" class="btn btn-primary">
+                <i class="fas fa-arrow-left"></i> 返回书单
+              </a>
+            </div>
+          `;
+          return;
+        }
+        
+        // 格式化阅读日期
+        const formattedDate = new Date(book.readDate).toLocaleDateString('zh-CN', {
+          year: 'numeric',
+          month: 'long',
+          day: 'numeric'
+        });
+        
+        // 生成星级评分
+        let ratingHtml = '';
+        for (let i = 1; i <= 5; i++) {
+          ratingHtml += `<i class="fas fa-star ${i <= book.rating ? 'active' : ''}"></i>`;
+        }
+        
+        // 设置页面标题
+        document.title = `个人成长记录 - ${book.title}`;
+        
+        // 设置书籍详情内容
+        bookDetailContainer.innerHTML = `
+          <div class="book-detail-header">
+            <div class="book-cover">
+              ${book.coverUrl ? 
+                `<img src="${book.coverUrl}" alt="${book.title}">` : 
+                `<div class="book-cover-placeholder">
+                  <i class="fas fa-book"></i>
+                  <span>${book.title}</span>
+                </div>`
+              }
+            </div>
+            <div class="book-info">
+              <h2 class="book-title">${book.title}</h2>
+              <div class="book-meta">
+                <span class="book-author"><i class="fas fa-user"></i> ${book.author || '未知作者'}</span>
+                <span class="book-date"><i class="fas fa-calendar-alt"></i> ${formattedDate}</span>
+                <span class="book-status"><i class="fas fa-circle" style="font-size: 0.5rem;"></i> ${getBookStatusText(book.status)}</span>
+              </div>
+              <div class="book-rating">
+                ${ratingHtml}
+              </div>
+              <p class="book-description">${book.description || '暂无描述'}</p>
+            </div>
+          </div>
+        `;
+      }
+      
+      // 加载并显示读书笔记
+      function loadAndDisplayNotes() {
+        const notes = bookManager.getBookNotes(bookId);
+        const notesList = document.getElementById('notes-list');
+        
+        // 清空列表
+        notesList.innerHTML = '';
+        
+        // 检查是否有笔记
+        if (notes.length === 0) {
+          notesList.innerHTML = `
+            <div class="empty-state">
+              <i class="fas fa-sticky-note"></i>
+              <h3>还没有添加笔记</h3>
+              <p>在上方输入框中记录你的读书心得吧</p>
+            </div>
+          `;
+          return;
+        }
+        
+        // 按时间倒序排列笔记
+        notes.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+        
+        // 渲染笔记
+        notes.forEach(note => {
+          const noteElement = createNoteElement(note);
+          notesList.appendChild(noteElement);
+        });
+      }
+      
+      // 创建笔记元素
+      function createNoteElement(note) {
+        const element = document.createElement('div');
+        element.className = 'note-item';
+        
+        // 检查笔记是否是最近的（7天内）
+        const noteDate = new Date(note.timestamp);
+        const sevenDaysAgo = new Date();
+        sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7);
+        
+        if (noteDate > sevenDaysAgo) {
+          element.classList.add('recent');
+        }
+        
+        // 格式化时间戳
+        const formattedTime = new Date(note.timestamp).toLocaleString('zh-CN', {
+          year: 'numeric',
+          month: 'long',
+          day: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit'
+        });
+        
+        // 设置元素内容
+        element.innerHTML = `
+          <div class="note-header">
+            <span class="note-date">
+              <i class="fas fa-clock"></i> ${formattedTime}
+            </span>
+            <div class="note-actions">
+              <button class="btn btn-secondary btn-sm edit-note-btn" data-id="${note.id}">
+                <i class="fas fa-edit"></i> 编辑
+              </button>
+              <button class="btn btn-danger btn-sm delete-note-btn" data-id="${note.id}">
+                <i class="fas fa-trash-alt"></i> 删除
+              </button>
+            </div>
+          </div>
+          <div class="note-content">${note.content}</div>
+        `;
+        
+        // 添加编辑按钮点击事件
+        element.querySelector('.edit-note-btn').addEventListener('click', function(event) {
+          event.stopPropagation();
+          startEditNote(note.id, note.content);
+        });
+        
+        // 添加删除按钮点击事件
+        element.querySelector('.delete-note-btn').addEventListener('click', function(event) {
+          event.stopPropagation();
+          deleteNote(note.id);
+        });
+        
+        return element;
+      }
+      
+      // 保存笔记
+      function saveNote() {
+        const noteInput = document.getElementById('note-input');
+        const content = noteInput.value.trim();
+        
+        if (!content) {
+          alert('笔记内容不能为空！');
+          return;
+        }
+        
+        // 检查是否是编辑模式
+        const editingNoteId = noteInput.dataset.editingId;
+        
+        if (editingNoteId) {
+          // 更新现有笔记
+          if (bookManager.updateNote(bookId, editingNoteId, content)) {
+            alert('笔记更新成功！');
+            cancelNote();
+            loadAndDisplayNotes();
+          } else {
+            alert('笔记更新失败！');
+          }
+        } else {
+          // 添加新笔记
+          if (bookManager.addNote(bookId, content)) {
+            alert('笔记添加成功！');
+            noteInput.value = '';
+            loadAndDisplayNotes();
+          } else {
+            alert('笔记添加失败！');
+          }
+        }
+      }
+      
+      // 取消笔记编辑
+      function cancelNote() {
+        const noteInput = document.getElementById('note-input');
+        noteInput.value = '';
+        delete noteInput.dataset.editingId;
+        
+        // 重置按钮文本
+        document.getElementById('save-note-btn').innerHTML = '<i class="fas fa-check"></i> 保存笔记';
+        document.getElementById('cancel-note-btn').style.display = 'none';
+      }
+      
+      // 开始编辑笔记
+      function startEditNote(noteId, content) {
+        const noteInput = document.getElementById('note-input');
+        noteInput.value = content;
+        noteInput.dataset.editingId = noteId;
+        
+        // 滚动到输入框
+        noteInput.scrollIntoView({ behavior: 'smooth' });
+        noteInput.focus();
+        
+        // 更新按钮文本
+        document.getElementById('save-note-btn').innerHTML = '<i class="fas fa-check"></i> 更新笔记';
+        document.getElementById('cancel-note-btn').style.display = 'inline-flex';
+      }
+      
+      // 删除笔记
+      function deleteNote(noteId) {
+        if (confirm('确定要删除这条笔记吗？此操作不可撤销。')) {
+          if (bookManager.deleteNote(bookId, noteId)) {
+            alert('笔记删除成功！');
+            loadAndDisplayNotes();
+            cancelNote();
+          } else {
+            alert('笔记删除失败！');
+          }
+        }
+      }
+      
+      // 获取书籍状态文本
+      function getBookStatusText(status) {
+        const statusMap = {
+          'reading': '阅读中',
+          'finished': '已读完',
+          'planned': '计划阅读'
+        };
+        
+        return statusMap[status] || '未知状态';
+      }
+      
+      // 初始化取消按钮状态
+      document.getElementById('cancel-note-btn').style.display = 'none';
+    });
+  </script>
+</body>
+</html>

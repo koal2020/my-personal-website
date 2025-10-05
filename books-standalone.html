@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>个人成长记录 - 读书 (独立测试版)</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    h1, h2 {
+      color: #333;
+    }
+    .loading {
+      text-align: center;
+      padding: 50px;
+      color: #666;
+    }
+    .empty-state {
+      text-align: center;
+      padding: 50px;
+      color: #666;
+    }
+    .book-item {
+      border: 1px solid #ddd;
+      padding: 15px;
+      margin-bottom: 10px;
+      border-radius: 4px;
+    }
+    .book-title {
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+  </style>
+</head>
+<body>
+  <h1>个人成长记录 - 读书</h1>
+  
+  <h2>我的书单</h2>
+  
+  <!-- 书籍列表 -->
+  <div id="books-container">
+    <div class="loading">加载中...</div>
+  </div>
+
+  <!-- 直接内联所有JavaScript代码，避免任何外部依赖 -->
+  <script>
+    console.log('1. 脚本开始执行');
+    
+    // 1. 定义StorageManager
+    console.log('2. 开始定义StorageManager');
+    window.StorageManager = {
+      // 存储键名常量
+      KEYS: {
+        BOOKS: 'personal_growth_books'
+      },
+      
+      // 获取数据
+      getItem: function(key, defaultValue = null) {
+        try {
+          const item = localStorage.getItem(key);
+          return item ? JSON.parse(item) : defaultValue;
+        } catch (error) {
+          console.error('获取数据失败:', error);
+          return defaultValue;
+        }
+      },
+      
+      // 保存数据
+      setItem: function(key, value) {
+        try {
+          const data = JSON.stringify(value);
+          localStorage.setItem(key, data);
+          return true;
+        } catch (error) {
+          console.error('保存数据失败:', error);
+          return false;
+        }
+      }
+    };
+    
+    console.log('3. StorageManager定义完成');
+    console.log('4. StorageManager.KEYS:', window.StorageManager.KEYS);
+    console.log('5. StorageManager.KEYS.BOOKS:', window.StorageManager.KEYS.BOOKS);
+    
+    // 2. 定义BookManager类
+    console.log('6. 开始定义BookManager类');
+    class BookManager {
+      constructor() {
+        console.log('7. BookManager构造函数开始执行');
+        console.log('8. 访问window.StorageManager:', window.StorageManager);
+        
+        try {
+          this.storageKey = window.StorageManager.KEYS.BOOKS;
+          console.log('9. storageKey设置成功:', this.storageKey);
+        } catch (e) {
+          console.log('9. storageKey设置失败，使用备选键:', e.message);
+          this.storageKey = 'personal_growth_books';
+          console.log('10. 使用备选storageKey:', this.storageKey);
+        }
+        
+        this.books = this.loadBooks();
+        console.log('11. 书籍数据加载完成，数量:', this.books.length);
+      }
+
+      // 从localStorage加载书籍数据
+      loadBooks() {
+        console.log('12. loadBooks方法执行');
+        try {
+          return window.StorageManager.getItem(this.storageKey, []);
+        } catch (e) {
+          console.log('12. loadBooks失败，返回空数组:', e.message);
+          return [];
+        }
+      }
+
+      // 保存书籍数据到localStorage
+      saveBooks() {
+        console.log('13. saveBooks方法执行');
+        try {
+          return window.StorageManager.setItem(this.storageKey, this.books);
+        } catch (e) {
+          console.log('13. saveBooks失败:', e.message);
+          return false;
+        }
+      }
+
+      // 获取所有书籍
+      getAllBooks() {
+        return this.books;
+      }
+
+      // 生成唯一ID
+      generateId() {
+        return Date.now().toString(36) + Math.random().toString(36).substr(2);
+      }
+
+      // 生成模拟书籍数据
+      generateMockData() {
+        // 模拟书籍数据
+        const mockBooks = [
+          {
+            id: this.generateId(),
+            title: "活着",
+            author: "余华",
+            rating: 5,
+            description: "讲述了农村人福贵悲惨的人生遭遇。",
+            readDate: "2023-04-05",
+            status: "finished"
+          },
+          {
+            id: this.generateId(),
+            title: "百年孤独",
+            author: "加西亚·马尔克斯",
+            rating: 4,
+            description: "作品描写了布恩迪亚家族七代人的传奇故事。",
+            readDate: "2023-06-30",
+            status: "reading"
+          }
+        ];
+
+        // 检查是否已有数据
+        if (this.books.length === 0) {
+          console.log('14. 开始生成模拟数据');
+          
+          this.books = mockBooks;
+          this.saveBooks();
+          
+          console.log('15. 模拟数据生成完成');
+        }
+      }
+    }
+    
+    console.log('16. BookManager类定义完成');
+    
+    // 3. 直接在页面中初始化BookManager
+    console.log('17. 准备初始化BookManager实例');
+    try {
+      const bookManager = new BookManager();
+      console.log('18. BookManager实例初始化成功');
+      
+      // 如果没有数据，生成模拟数据
+      if (bookManager.books.length === 0) {
+        bookManager.generateMockData();
+      }
+      
+      console.log('19. 测试完成，一切正常');
+      
+      // 显示书籍数据
+      const booksContainer = document.getElementById('books-container');
+      
+      if (bookManager.books.length > 0) {
+        booksContainer.innerHTML = '';
+        bookManager.books.forEach(book => {
+          const bookElement = document.createElement('div');
+          bookElement.className = 'book-item';
+          bookElement.innerHTML = `
+            <div class="book-title">${book.title}</div>
+            <div class="book-author">作者: ${book.author}</div>
+            <div class="book-description">${book.description}</div>
+          `;
+          booksContainer.appendChild(bookElement);
+        });
+      } else {
+        booksContainer.innerHTML = `
+          <div class="empty-state">
+            <h3>没有找到书籍数据</h3>
+            <p>但BookManager已成功初始化！</p>
+          </div>
+        `;
+      }
+      
+    } catch (e) {
+      console.log('18. BookManager实例初始化失败:', e.message);
+      console.error('BookManager初始化错误:', e);
+      
+      const booksContainer = document.getElementById('books-container');
+      booksContainer.innerHTML = `
+        <div class="empty-state">
+          <h3>初始化失败</h3>
+          <p>错误: ${e.message}</p>
+        </div>
+      `;
+    }
+    
+    console.log('20. 脚本执行完成');
+  </script>
+</body>
+</html>

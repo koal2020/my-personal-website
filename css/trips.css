@@ -1,0 +1,214 @@
+/* 页面头部样式 */
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-xl);
+    padding-bottom: var(--spacing-md);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.page-header h1 {
+    margin: 0;
+    font-size: var(--font-size-2xl);
+    color: var(--text-primary);
+}
+
+/* 地图容器样式 */
+.map-container {
+    margin: var(--spacing-md) 0 var(--spacing-lg) 0;
+    padding: var(--spacing-lg);
+    background-color: var(--background-tertiary);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-sm);
+}
+
+#china-map {
+    width: 100%;
+    height: 400px;
+    min-height: 300px;
+}
+
+/* 旅程列表样式 */
+.trip-list-section {
+    margin-top: var(--spacing-xl);
+}
+
+.trip-list-section h2 {
+    margin-bottom: var(--spacing-lg);
+    font-size: var(--font-size-xl);
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.trip-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: var(--spacing-lg);
+}
+
+.trip-card {
+    background-color: var(--background-primary);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-sm);
+    padding: var(--spacing-lg);
+    transition: transform var(--transition-normal) ease, box-shadow var(--transition-normal) ease;
+}
+
+.trip-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+}
+
+.trip-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-md);
+}
+
+.trip-province {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+    color: var(--primary-color);
+}
+
+.trip-time {
+    font-size: var(--font-size-sm);
+    color: var(--text-secondary);
+}
+
+.trip-info {
+    margin-bottom: var(--spacing-md);
+}
+
+.trip-mates {
+    font-size: var(--font-size-sm);
+    color: var(--text-secondary);
+    margin-bottom: var(--spacing-sm);
+}
+
+.trip-notes {
+        font-size: var(--font-size-sm);
+        color: var(--text-primary);
+        line-height: var(--line-height-relaxed);
+    }
+
+.trip-actions {
+    display: flex;
+    gap: var(--spacing-sm);
+    justify-content: flex-end;
+}
+
+/* 评分系统样式 */
+.rating {
+    display: flex;
+    gap: var(--spacing-xxxs);
+    margin-bottom: var(--spacing-md);
+}
+
+.rating i {
+    color: var(--text-tertiary);
+    cursor: pointer;
+    transition: color var(--transition-fast);
+}
+
+.rating i.active {
+    color: var(--warning-color);
+}
+
+/* 地图错误状态 */
+.map-error {
+    text-align: center;
+    padding: var(--spacing-xl) var(--spacing-md);
+    color: var(--text-tertiary);
+    font-size: var(--font-size-base);
+}
+
+/* 省份列表样式（用于展示已访问省份） */
+.provinces-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+    gap: var(--spacing-xxxs);
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+/* 省份按钮样式 - 使用主样式表中的按钮样式规范 */
+.province-btn {
+    padding: var(--btn-padding-sm);
+    border: 1px solid var(--border-color);
+    background-color: var(--background-primary);
+    border-radius: var(--border-radius-sm);
+    cursor: pointer;
+    font-size: var(--font-size-sm);
+    transition: all var(--transition-normal) ease;
+    position: relative;
+    text-align: center;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.province-btn:hover {
+    background-color: var(--border-color);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-sm);
+}
+
+.province-btn.has-trip {
+    background-color: var(--success-color);
+    border-color: var(--success-color);
+    color: white;
+    font-weight: var(--font-weight-bold);
+}
+
+.province-btn.has-trip:hover {
+    background-color: rgba(82, 196, 26, 0.9);
+    border-color: rgba(82, 196, 26, 0.9);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+}
+
+/* 省份评分样式 */
+.province-rating {
+    font-size: var(--font-size-xs);
+    margin-top: var(--spacing-xxxs);
+    color: var(--warning-color);
+    text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.3);
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+    .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--spacing-md);
+    }
+    
+    .map-container {
+        padding: var(--spacing-md);
+    }
+    
+    #china-map {
+        height: 300px;
+    }
+    
+    .trip-list {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-md);
+    }
+    
+    .provinces-list {
+        grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+        gap: var(--spacing-xxxxs, 2px);
+    }
+    
+    .province-btn {
+        padding: var(--spacing-xs) var(--spacing-sm);
+        font-size: var(--font-size-xs);
+    }
+}

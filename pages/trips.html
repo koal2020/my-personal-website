@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的旅程 - 个人成长网站</title>
+    <!-- 引入 Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- 引入 ECharts -->
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.2/dist/echarts.min.js"></script>
+    <!-- 引入 CSS 样式 -->
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/trips.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="../app.html" class="navbar-brand">个人成长网站</a>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="../app.html" class="nav-link">首页</a></li>
+                <li class="nav-item"><a href="my.html" class="nav-link">我的</a></li>
+                <li class="nav-item"><a href="trips.html" class="nav-link active">旅程</a></li>
+                <li class="nav-item"><a href="photos.html" class="nav-link">相册</a></li>
+                <li class="nav-item"><a href="books.html" class="nav-link">读书</a></li>
+                <li class="nav-item"><a href="hobbies.html" class="nav-link">兴趣爱好</a></li>
+                <li class="nav-item"><a href="pets.html" class="nav-link">宠物</a></li>
+            </ul>
+            <button class="hamburger-menu">
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- 移动端菜单 -->
+    <ul class="nav-menu">
+        <li class="nav-item"><a href="../app.html" class="nav-link">首页</a></li>
+        <li class="nav-item"><a href="my.html" class="nav-link">我的</a></li>
+        <li class="nav-item"><a href="trips.html" class="nav-link active">旅程</a></li>
+        <li class="nav-item"><a href="photos.html" class="nav-link">相册</a></li>
+        <li class="nav-item"><a href="books.html" class="nav-link">读书</a></li>
+        <li class="nav-item"><a href="hobbies.html" class="nav-link">兴趣爱好</a></li>
+        <li class="nav-item"><a href="pets.html" class="nav-link">宠物</a></li>
+    </ul>
+
+    <!-- 主要内容区域 -->
+    <main class="container main-content">
+        <div class="page-header">
+            <h1>我的旅程</h1>
+            <button id="add-trip-btn" class="btn-primary">
+                <i class="fas fa-plus"></i> 新增旅程
+            </button>
+        </div>
+
+        <!-- 地图容器 -->
+        <div class="map-container">
+            <div id="china-map" class="map"></div>
+        </div>
+
+        <!-- 旅程列表 -->
+        <div class="trip-list-section">
+            <h2>已去过的地方</h2>
+            <div id="trip-list" class="trip-list">
+                <!-- 旅程列表将通过 JavaScript 动态生成 -->
+            </div>
+        </div>
+    </main>
+
+    <!-- 新增旅程弹窗 -->
+    <div id="add-trip-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>新增旅程</h3>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="add-trip-form">
+                    <div class="form-group">
+                        <label for="province-name">省份名称：</label>
+                        <input type="text" id="province-name" placeholder="例如：北京、上海、广东" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="trip-time">旅行时间：</label>
+                        <input type="month" id="trip-time" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="like-degree">喜欢程度：</label>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="travel-mates">同行人：</label>
+                        <input type="text" id="travel-mates" placeholder="例如：家人、朋友">
+                    </div>
+                    <div class="form-group">
+                        <label for="trip-notes">感想：</label>
+                        <textarea id="trip-notes" rows="4" placeholder="分享你的旅行感受..."></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button id="cancel-add-trip" class="btn-secondary">取消</button>
+                <button id="confirm-add-trip" class="btn-primary">确认添加</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 引入 JavaScript 文件 -->
+    <script src="../js/storage.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/trips.js"></script>
+</body>
+</html>
